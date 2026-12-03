@@ -112,7 +112,14 @@ export default function LoginAuth() {
         setAuthenticatedUser(responseRole, userId)
         navigate(getDashboardPath(responseRole, userId))
       },
+      onError: (error) => {
+        console.log('Login error:', error.response?.data || error.message)
+        console.log(isError);
+        
+        
+      }  
     })
+ 
   }
 
   const openRolePreview = (role: LoginRole) => {
