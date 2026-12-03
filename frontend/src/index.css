@@ -378,6 +378,16 @@
   }
 }
 
+@layer components {
+  @media (max-width: 639px) {
+    [data-dashboard-main] > :first-child {
+      flex-wrap: wrap;
+      align-items: flex-start;
+      row-gap: 1rem;
+    }
+  }
+}
+
 /* Target autofilled inputs across Chrome, Edge, Safari, and Firefox */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

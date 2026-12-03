@@ -1,5 +1,5 @@
 import { Mail, MapPin, Shield, UserRound } from 'lucide-react'
-import PageHeader from '../../componenets/ui/PageHeader.js'
+import PageHeader from '../../components/ui/PageHeader.js'
 import { workspaceFixtures } from '../../lib/workspaceFixtures.js'
 
 export default function AdminProfile() {

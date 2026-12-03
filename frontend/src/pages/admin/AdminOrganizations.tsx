@@ -1,6 +1,8 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { useState } from 'react'
 import { Building2, Globe2, MapPin, Save, Users } from 'lucide-react'
-import PageHeader from '../../componenets/ui/PageHeader.js'
+import PageHeader from '../../components/ui/PageHeader.js'
 import { workspaceFixtures } from '../../lib/workspaceFixtures.js'
 
 export default function AdminOrganizations() {
@@ -79,7 +81,7 @@ export default function AdminOrganizations() {
           ).map(([field, label]) => (
             <label key={field} className="grid gap-1.5 text-xs text-text-secondary">
               {label}
-              <input
+              <Input
                 type={field === 'email' ? 'email' : field === 'website' ? 'url' : 'text'}
                 value={organization[field]}
                 onChange={(event) => update(field, event.target.value)}
@@ -91,7 +93,7 @@ export default function AdminOrganizations() {
             <span className="flex items-center gap-2">
               <MapPin size={14} /> Address
             </span>
-            <input
+            <Input type="text"
               value={organization.address}
               onChange={(event) => update('address', event.target.value)}
               className="h-10 rounded-lg border border-border bg-bg px-3 text-sm text-text-primary outline-none focus:border-primary"
@@ -108,12 +110,12 @@ export default function AdminOrganizations() {
           </label>
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button
+          <Button
             type="submit"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white"
           >
             <Save size={16} /> Save preview
-          </button>
+          </Button>
           {saved ? (
             <span role="status" className="text-sm text-success">
               Local preview saved.

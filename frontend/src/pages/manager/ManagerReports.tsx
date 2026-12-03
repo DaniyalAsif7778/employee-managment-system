@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import {
   BarChart,
   Bar,
@@ -59,10 +60,10 @@ export default function ManagerReports() {
             Performance and productivity analytics for your team
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-all duration-200 text-[15px] font-medium">
+        <Button className="flex items-center gap-2 px-4 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-all duration-200 text-[15px] font-medium">
           <Download className="w-4 h-4" />
           Export Report
-        </button>
+        </Button>
       </div>
 
       {/* KPI Row */}

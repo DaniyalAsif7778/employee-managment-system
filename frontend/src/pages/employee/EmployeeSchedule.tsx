@@ -148,8 +148,8 @@ export default function EmployeeSchedule() {
       </div>
 
       {/* Week Overview */}
-      <div className="bg-[#121212] rounded-xl border border-[#333333] p-6 mb-8">
-        <div className="flex items-center justify-between mb-6">
+      <div className="mb-8 rounded-xl border border-[#333333] bg-[#121212] p-4 sm:p-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-[18px] font-semibold text-[#E0E0E0]">
             Week of March 30 - April 3, 2026
           </h2>
@@ -159,7 +159,7 @@ export default function EmployeeSchedule() {
           </div>
         </div>
 
-        <div className="grid grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
           {schedule.map((day) => (
             <div key={day.id} className="space-y-2">
               {/* Day Header */}

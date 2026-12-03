@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import { Megaphone, Clock, Pin } from 'lucide-react'
 import { useState } from 'react'
 
@@ -125,7 +126,7 @@ export default function ManagerAnnouncements() {
       {/* Category Filters */}
       <div className="mb-6 flex items-center gap-2 flex-wrap">
         {categories.map((category) => (
-          <button
+          <Button
             key={category}
             onClick={() => setSelectedCategory(category)}
             className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
@@ -135,7 +136,7 @@ export default function ManagerAnnouncements() {
             }`}
           >
             {category}
-          </button>
+          </Button>
         ))}
       </div>
 

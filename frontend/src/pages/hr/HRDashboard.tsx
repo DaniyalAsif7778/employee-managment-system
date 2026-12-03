@@ -1,16 +1,6 @@
-import { Users, Plus, CheckCircle } from 'lucide-react'
+import StatCard from '../../components/ui/StatCard.js'
+import { Users, Plus, CheckCircle, ClipboardList, UserCheck, UserRoundSearch } from 'lucide-react'
 import { Link } from 'react-router'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
 
 const recentApplications = [
   {
@@ -56,27 +46,37 @@ const stageColors: Record<string, string> = {
   Interview: 'bg-[#12C4D3]/20 text-[#12C4D3]',
   Offer: 'bg-[#00BF6B]/20 text-[#00BF6B]',
 }
-const applicationStageData = ['Applied', 'Screening', 'Interview', 'Offer']
-  .map((stage, index) => ({
-    stage,
-    candidates: recentApplications.filter((application) => application.stage === stage).length,
-    color: ['#6B7280', '#FFC107', '#12C4D3', '#00BF6B'][index] ?? '#EC4899',
-  }))
-  .filter((entry) => entry.candidates > 0)
-const applicationPositionData = Object.values(
-  recentApplications.reduce<Record<string, { position: string; candidates: number }>>(
-    (groups, application) => {
-      const group = groups[application.position] ?? {
-        position: application.position,
-        candidates: 0,
-      }
-      group.candidates += 1
-      groups[application.position] = group
-      return groups
-    },
-    {}
-  )
-)
+
+const summaryStats = [
+  {
+    title: 'Applications',
+    value: recentApplications.length,
+    icon: ClipboardList,
+    iconColor: '#EC4899',
+    iconBg: '#EC48991A',
+  },
+  {
+    title: 'Applied',
+    value: recentApplications.filter((application) => application.stage === 'Applied').length,
+    icon: UserRoundSearch,
+    iconColor: '#6B7280',
+    iconBg: '#6B72801A',
+  },
+  {
+    title: 'In screening',
+    value: recentApplications.filter((application) => application.stage === 'Screening').length,
+    icon: Users,
+    iconColor: '#FFC107',
+    iconBg: '#FFC1071A',
+  },
+  {
+    title: 'Interviews',
+    value: recentApplications.filter((application) => application.stage === 'Interview').length,
+    icon: UserCheck,
+    iconColor: '#12C4D3',
+    iconBg: '#12C4D31A',
+  },
+]
 
 export default function HRDashboard() {
   return (
@@ -89,93 +89,12 @@ export default function HRDashboard() {
       </div>
 
       <section
-        className="mb-8 grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2"
-        aria-label="Recruitment charts"
+        className="mb-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Recruitment statistics"
       >
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Recruitment pipeline</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Candidate counts by current stage</p>
-          </div>
-          <div className="h-64 min-w-0">
-            {applicationStageData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={applicationStageData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-                >
-                  <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="stage" stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Bar dataKey="candidates" name="Candidates" radius={[4, 4, 0, 0]}>
-                    {applicationStageData.map((entry) => (
-                      <Cell key={entry.stage} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No applications to chart.
-              </p>
-            )}
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Applications by role</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Candidate counts grouped by position</p>
-          </div>
-          <div className="h-64 min-w-0">
-            {applicationPositionData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={applicationPositionData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-                >
-                  <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                  <XAxis
-                    dataKey="position"
-                    stroke="#9CA3AF"
-                    tickLine={false}
-                    axisLine={false}
-                    interval={0}
-                    angle={-12}
-                    textAnchor="end"
-                    height={56}
-                  />
-                  <YAxis allowDecimals={false} stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Bar
-                    dataKey="candidates"
-                    name="Candidates"
-                    fill="#EC4899"
-                    radius={[4, 4, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No applications to chart.
-              </p>
-            )}
-          </div>
-        </article>
+        {summaryStats.map((stat) => (
+          <StatCard key={stat.title} {...stat} trendDisplay={false} className="min-h-32" />
+        ))}
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">

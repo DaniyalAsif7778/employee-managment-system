@@ -1,20 +1,8 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { PriorityBadge } from '../../componenets/ui/PriorityBadge.js'
-import { Calendar } from 'lucide-react'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
+import { PriorityBadge } from '../../components/ui/PriorityBadge.js'
+import StatCard from '../../components/ui/StatCard.js'
+import { AlertTriangle, Calendar, CheckCircle2, ClipboardList, Clock3 } from 'lucide-react'
 import { Link } from 'react-router'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
 
 const myTasks = [
   {
@@ -61,25 +49,36 @@ const schedule = [
   { id: 4, time: '04:00 PM', title: '1-on-1 with Manager', type: 'meeting' },
 ]
 
-const taskStatuses = ['pending', 'in-progress', 'done']
-const taskStatusData = taskStatuses
-  .map((status) => ({
-    status: status.replace('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    count: myTasks.filter((task) => task.status === status).length,
-  }))
-  .filter((entry) => entry.count > 0)
-const priorityColors: Record<string, string> = {
-  high: '#EF4444',
-  medium: '#FFC107',
-  low: '#009F8E',
-}
-const taskPriorityData = ['high', 'medium', 'low']
-  .map((priority) => ({
-    priority: priority.charAt(0).toUpperCase() + priority.slice(1),
-    count: myTasks.filter((task) => task.priority === priority).length,
-    color: priorityColors[priority] ?? '#009F8E',
-  }))
-  .filter((entry) => entry.count > 0)
+const summaryStats = [
+  {
+    title: 'Open tasks',
+    value: myTasks.filter((task) => task.status !== 'done').length,
+    icon: ClipboardList,
+    iconColor: '#009F8E',
+    iconBg: '#009F8E1A',
+  },
+  {
+    title: 'In progress',
+    value: myTasks.filter((task) => task.status === 'in-progress').length,
+    icon: Clock3,
+    iconColor: '#12C4D3',
+    iconBg: '#12C4D31A',
+  },
+  {
+    title: 'Pending',
+    value: myTasks.filter((task) => task.status === 'pending').length,
+    icon: CheckCircle2,
+    iconColor: '#FFC107',
+    iconBg: '#FFC1071A',
+  },
+  {
+    title: 'High priority',
+    value: myTasks.filter((task) => task.priority === 'high').length,
+    icon: AlertTriangle,
+    iconColor: '#EF4444',
+    iconBg: '#EF44441A',
+  },
+]
 
 export default function EmployeeDashboard() {
   return (
@@ -91,90 +90,12 @@ export default function EmployeeDashboard() {
       </div>
 
       <section
-        className="mb-8 grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2"
-        aria-label="My task charts"
+        className="mb-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Task statistics"
       >
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Tasks by status</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Breakdown of your sample task list</p>
-          </div>
-          <div className="h-64 min-w-0">
-            {taskStatusData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={taskStatusData}
-                    dataKey="count"
-                    nameKey="status"
-                    innerRadius={58}
-                    outerRadius={92}
-                    paddingAngle={3}
-                  >
-                    {taskStatusData.map((entry, index) => (
-                      <Cell
-                        key={entry.status}
-                        fill={['#FFC107', '#009F8E', '#12C4D3'][index % 3] ?? '#009F8E'}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ color: '#9CA3AF', fontSize: 12 }} />
-                </PieChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No tasks to chart.
-              </p>
-            )}
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Tasks by priority</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">
-              Priority counts from your sample task list
-            </p>
-          </div>
-          <div className="h-64 min-w-0">
-            {taskPriorityData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={taskPriorityData}
-                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
-                >
-                  <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="priority" stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Bar dataKey="count" name="Tasks" radius={[4, 4, 0, 0]}>
-                    {taskPriorityData.map((entry) => (
-                      <Cell key={entry.priority} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No tasks to chart.
-              </p>
-            )}
-          </div>
-        </article>
+        {summaryStats.map((stat) => (
+          <StatCard key={stat.title} {...stat} trendDisplay={false} className="min-h-32" />
+        ))}
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

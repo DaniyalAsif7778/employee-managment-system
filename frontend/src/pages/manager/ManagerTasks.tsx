@@ -1,5 +1,7 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { PriorityBadge } from '../../componenets/ui/PriorityBadge.js'
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
+import { PriorityBadge } from '../../components/ui/PriorityBadge.js'
 import { Plus, Search, MoreVertical, X, Trash2 } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 
@@ -171,13 +173,13 @@ export default function ManagerTasks() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Team Tasks</h1>
           <p className="text-[15px] text-[#9CA3AF]">Manage and track tasks across your team</p>
         </div>
-        <button
+        <Button
           onClick={() => setShowAddModal(true)}
           className="flex items-center gap-2 px-4 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-all duration-200 text-[15px] font-medium"
         >
           <Plus className="w-4 h-4" />
           Assign Task
-        </button>
+        </Button>
       </div>
 
       {/* Filters */}
@@ -185,7 +187,7 @@ export default function ManagerTasks() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex-1 min-w-48 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-            <input
+            <Input
               type="text"
               placeholder="Search tasks..."
               value={search}
@@ -195,7 +197,7 @@ export default function ManagerTasks() {
           </div>
           <div className="flex gap-2 flex-wrap">
             {teamMembers.map((m) => (
-              <button
+              <Button
                 key={m}
                 onClick={() => setMemberFilter(m)}
                 className={`px-3 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
@@ -205,7 +207,7 @@ export default function ManagerTasks() {
                 }`}
               >
                 {m === 'All' ? 'All Members' : m.split(' ')[0]}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -265,20 +267,20 @@ export default function ManagerTasks() {
                 </td>
                 <td className="py-4 px-6 text-[15px] text-[#9CA3AF]">{task.dueDate}</td>
                 <td className="py-4 px-6 relative">
-                  <button
+                  <Button
                     onClick={() => setOpenDropdown(openDropdown === task.id ? null : task.id)}
                     className="p-1.5 hover:bg-[#333333] rounded-lg transition-colors"
                   >
                     <MoreVertical className="w-4 h-4 text-[#6B7280]" />
-                  </button>
+                  </Button>
                   {openDropdown === task.id && (
                     <div className="absolute right-4 top-10 w-36 bg-[#1F1F1F] border border-[#333333] rounded-xl shadow-xl z-20 overflow-hidden">
-                      <button
+                      <Button
                         onClick={() => handleDelete(task.id)}
                         className="w-full flex items-center gap-2 px-4 py-3 text-[14px] text-[#EF4444] hover:bg-[#2A2A2A] transition-colors"
                       >
                         <Trash2 className="w-4 h-4" /> Delete
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </td>
@@ -297,19 +299,19 @@ export default function ManagerTasks() {
           <div className="bg-[#121212] rounded-2xl border border-[#333333] w-full max-w-md shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-[#333333]">
               <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Assign New Task</h2>
-              <button
+              <Button
                 onClick={() => setShowAddModal(false)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Task Title
                 </label>
-                <input
+                <Input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
@@ -356,7 +358,7 @@ export default function ManagerTasks() {
                   <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                     Due Date
                   </label>
-                  <input
+                  <Input
                     type="date"
                     value={form.dueDate}
                     onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))}
@@ -368,7 +370,7 @@ export default function ManagerTasks() {
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Category
                 </label>
-                <input
+                <Input
                   type="text"
                   value={form.category}
                   onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
@@ -378,19 +380,19 @@ export default function ManagerTasks() {
               </div>
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => setShowAddModal(false)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleAdd}
                 disabled={!form.title.trim() || !form.dueDate}
                 className="flex-1 px-4 py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-all duration-200 text-[15px] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Assign Task
-              </button>
+              </Button>
             </div>
           </div>
         </div>

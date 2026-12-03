@@ -1,6 +1,8 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Search, Eye, Users, X } from 'lucide-react'
 import { useState } from 'react'
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 
 interface Employee {
   id: number
@@ -180,7 +182,7 @@ export default function HREmployees() {
       <div className="flex items-center gap-4 mb-6 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-          <input
+          <Input
             type="text"
             placeholder="Search employees..."
             value={searchTerm}
@@ -190,7 +192,7 @@ export default function HREmployees() {
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           {departments.map((dept) => (
-            <button
+            <Button
               key={dept}
               onClick={() => setSelectedDept(dept)}
               className={`px-4 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
@@ -200,7 +202,7 @@ export default function HREmployees() {
               }`}
             >
               {dept}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -259,7 +261,7 @@ export default function HREmployees() {
                     <StatusBadge status={emp.status} />
                   </td>
                   <td className="px-6 py-4">
-                    <button
+                    <Button
                       onClick={(e) => {
                         e.stopPropagation()
                         setSelectedEmployee(emp)
@@ -268,7 +270,7 @@ export default function HREmployees() {
                     >
                       <Eye className="w-3.5 h-3.5" />
                       View
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
@@ -284,12 +286,12 @@ export default function HREmployees() {
           <div className="relative w-full max-w-md bg-[#121212] border-l border-[#333333] h-full overflow-y-auto shadow-2xl">
             <div className="p-6 border-b border-[#333333] flex items-center justify-between">
               <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Employee Profile</h2>
-              <button
+              <Button
                 onClick={() => setSelectedEmployee(null)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6">
               <div className="flex flex-col items-center text-center mb-8">

@@ -21,33 +21,31 @@ const queryClient = new QueryClient({
   },
 })
 import {
-  EmpolyDashboard,
+  EmployeeDashboard,
   AdminDashboard,
-  DashBoard,
+  DashboardLayout,
   Login,
   Settings,
-  AdminDepartment,
+  AdminDepartments,
   AdminEmployees,
   AdminProfile,
   AdminReports,
   AdminTasks,
-  AdminAnnocment,
-  Annoucments,
-  Colleagues,
-  Leave,
-  Schedule,
-  Tasks,
+  EmployeeColleagues,
+  EmployeeLeave,
+  EmployeeSchedule,
+  EmployeeTasks,
   ManagerDashboard,
   HRDashboard,
   InviteEmployee,
   ForgotPassword,
-  SendVerification,
+  SendVerificationEmail,
   ResetPassword,
   VerifyPasswordOtp,
   AuthErrorScreen,
   AcceptInvitation,
-  Singup,
-  VerifyEmailToken,
+  Signup,
+  VerifyEmailOtp,
 } from './import.js'
 import {
   createBrowserRouter,
@@ -56,7 +54,7 @@ import {
   Route,
   RouterProvider,
 } from 'react-router'
-import { MenueProvider } from './hooks/hooks.js'
+import { MenuProvider } from './hooks/hooks.js'
 import AdminOrganizations from './pages/admin/AdminOrganizations.js'
 import AdminMessages from './pages/admin/AdminMessages.js'
 import AdminNotifications from './pages/admin/AdminNotifications.js'
@@ -89,12 +87,12 @@ const router = createBrowserRouter(
     <Route path="/" element={<Layout />}>
       <Route index element={<Login />} />
       <Route element={<ProtectedRoutes />}>
-        <Route path="dashboard/admins/:userId" element={<DashBoard />}>
+        <Route path="dashboard/admins/:userId" element={<DashboardLayout />}>
           <Route element={<AdminRoutes />}>
             <Route index element={<AdminDashboard />} />
             <Route path="organizations" element={<AdminOrganizations />} />
             <Route path="employees" element={<AdminEmployees />} />
-            <Route path="departments" element={<AdminDepartment />} />
+            <Route path="departments" element={<AdminDepartments />} />
             <Route path="departments/:id" element={<DepartmentDetail />} />
             <Route path="tasks" element={<AdminTasks />} />
             <Route path="reports" element={<AdminReports />} />
@@ -107,13 +105,13 @@ const router = createBrowserRouter(
           </Route>
         </Route>
 
-        <Route path="dashboard/employees/:userId" element={<DashBoard />}>
+        <Route path="dashboard/employees/:userId" element={<DashboardLayout />}>
           <Route element={<EmployeeRoutes />}>
-            <Route index element={<EmpolyDashboard />} />
-            <Route path="tasks" element={<Tasks />} />
-            <Route path="schedule" element={<Schedule />} />
-            <Route path="leave" element={<Leave />} />
-            <Route path="colleagues" element={<Colleagues />} />
+            <Route index element={<EmployeeDashboard />} />
+            <Route path="tasks" element={<EmployeeTasks />} />
+            <Route path="schedule" element={<EmployeeSchedule />} />
+            <Route path="leave" element={<EmployeeLeave />} />
+            <Route path="colleagues" element={<EmployeeColleagues />} />
             <Route path="messages" element={<EmployeeMessages />} />
             <Route path="announcements" element={<EmployeeAnnouncements />} />
             <Route path="notifications" element={<EmployeeNotifications />} />
@@ -121,7 +119,7 @@ const router = createBrowserRouter(
           </Route>
         </Route>
 
-        <Route path="dashboard/managers/:userId" element={<DashBoard />}>
+        <Route path="dashboard/managers/:userId" element={<DashboardLayout />}>
           <Route element={<ManagerRoutes />}>
             <Route index element={<ManagerDashboard />} />
             <Route path="team" element={<ManagerTeam />} />
@@ -135,7 +133,7 @@ const router = createBrowserRouter(
           </Route>
         </Route>
 
-        <Route path="dashboard/hrs/:userId" element={<DashBoard />}>
+        <Route path="dashboard/hrs/:userId" element={<DashboardLayout />}>
           <Route element={<HRRoutes />}>
             <Route index element={<HRDashboard />} />
             <Route path="recruitment" element={<HRRecruitment />} />
@@ -150,13 +148,14 @@ const router = createBrowserRouter(
         </Route>
       </Route>
 
-      <Route path="singup" element={<Singup />} />
-      <Route path="register" element={<Singup />} />
+      <Route path="singup" element={<Signup />} />
+      <Route path="signup" element={<Signup />} />
+      <Route path="register" element={<Signup />} />
       <Route path="login" element={<Login />} />
       <Route path="forgot-password" element={<ForgotPassword />} />
       <Route path="verify-reset-otp" element={<VerifyPasswordOtp />} />
-      <Route path="sendEmail" element={<SendVerification />} />
-      <Route path="verifyOtp" element={<VerifyEmailToken />} />
+      <Route path="sendEmail" element={<SendVerificationEmail />} />
+      <Route path="verifyOtp" element={<VerifyEmailOtp />} />
 
       <Route path="reset-password" element={<ResetPassword />} />
       <Route path="accept-invite" element={<AcceptInvitation />} />
@@ -168,9 +167,9 @@ const router = createBrowserRouter(
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <MenueProvider>
+      <MenuProvider>
         <RouterProvider router={router} />
-      </MenueProvider>
+      </MenuProvider>
     </QueryClientProvider>
   </StrictMode>
 )

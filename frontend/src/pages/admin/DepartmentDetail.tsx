@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import { useParams, useNavigate } from 'react-router'
 import {
   ArrowLeft,
@@ -35,9 +36,9 @@ import {
   Legend,
 } from 'recharts'
 import { useState, useRef, useEffect } from 'react'
-import EditDepartmentModal from '../../componenets/ui/EditDepartmentModal.js'
-import DeleteConfirmationModal from '../../componenets/ui/DeleteConfirmationModal.js'
-import EmployeeProfileSidebar from '../../componenets/ui/EmployeeProfileSidebar.js'
+import EditDepartmentModal from '../../components/ui/EditDepartmentModal.js'
+import DeleteConfirmationModal from '../../components/ui/DeleteConfirmationModal.js'
+import EmployeeProfileSidebar from '../../components/ui/EmployeeProfileSidebar.js'
 
 // Department data (in real app, this would come from an API)
 const departments = [
@@ -561,12 +562,12 @@ export default function DepartmentDetail() {
       <>
         <div className="flex flex-col items-center justify-center h-96">
           <h2 className="text-[24px] font-semibold text-[#E0E0E0] mb-4">Department Not Found</h2>
-          <button
+          <Button
             onClick={() => navigate('..', { relative: 'path' })}
             className="px-4 py-2 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all"
           >
             Back to Departments
-          </button>
+          </Button>
         </div>
       </>
     )
@@ -619,13 +620,13 @@ export default function DepartmentDetail() {
     <>
       {/* Back Button & Header */}
       <div className="mb-8">
-        <button
+        <Button
           onClick={() => navigate('..', { relative: 'path' })}
           className="flex items-center gap-2 text-[#9CA3AF] hover:text-[#009F8E] transition-colors mb-4"
         >
           <ArrowLeft className="w-4 h-4" />
           <span className="text-[15px]">Back to Departments</span>
-        </button>
+        </Button>
 
         <div className="flex items-start justify-between">
           <div>
@@ -639,26 +640,26 @@ export default function DepartmentDetail() {
             <p className="text-[15px] text-[#9CA3AF]">{department.description}</p>
           </div>
           <div className="flex gap-2">
-            <button
+            <Button
               onClick={() => setShowEditModal(true)}
               className="flex items-center gap-2 px-4 py-2 bg-[#121212] text-[#E0E0E0] rounded-lg hover:bg-[#1F1F1F] transition-all border border-[#333333]"
             >
               <Edit className="w-4 h-4" />
               Edit
-            </button>
+            </Button>
             <div className="relative" ref={dropdownRef}>
-              <button
+              <Button
                 onClick={() => setShowDropdown(!showDropdown)}
                 className="p-2 bg-[#121212] text-[#E0E0E0] rounded-lg hover:bg-[#1F1F1F] transition-all border border-[#333333]"
               >
                 <MoreVertical className="w-4 h-4" />
-              </button>
+              </Button>
 
               {/* Dropdown Menu */}
               {showDropdown && (
                 <div className="absolute right-0 top-12 w-56 bg-[#121212] border border-[#333333] rounded-xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="py-2">
-                    <button
+                    <Button
                       onClick={() => {
                         setShowEditModal(true)
                         setShowDropdown(false)
@@ -667,8 +668,8 @@ export default function DepartmentDetail() {
                     >
                       <Edit className="w-4 h-4 text-[#9CA3AF]" />
                       <span className="text-[14px]">Edit Department</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => {
                         console.log('Export data')
                         setShowDropdown(false)
@@ -677,8 +678,8 @@ export default function DepartmentDetail() {
                     >
                       <Download className="w-4 h-4 text-[#9CA3AF]" />
                       <span className="text-[14px]">Export Data</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => {
                         console.log('Share department')
                         setShowDropdown(false)
@@ -687,8 +688,8 @@ export default function DepartmentDetail() {
                     >
                       <Share2 className="w-4 h-4 text-[#9CA3AF]" />
                       <span className="text-[14px]">Share</span>
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => {
                         console.log('Archive department')
                         setShowDropdown(false)
@@ -697,10 +698,10 @@ export default function DepartmentDetail() {
                     >
                       <Archive className="w-4 h-4 text-[#9CA3AF]" />
                       <span className="text-[14px]">Archive</span>
-                    </button>
+                    </Button>
                   </div>
                   <div className="border-t border-[#333333] py-2">
-                    <button
+                    <Button
                       onClick={() => {
                         setShowDeleteModal(true)
                         setShowDropdown(false)
@@ -709,7 +710,7 @@ export default function DepartmentDetail() {
                     >
                       <Trash2 className="w-4 h-4" />
                       <span className="text-[14px] font-medium">Delete Department</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -926,9 +927,9 @@ export default function DepartmentDetail() {
             <Activity className="w-5 h-5" style={{ color: department.color }} />
             <h3 className="text-[18px] font-semibold text-[#E0E0E0]">Recent Projects</h3>
           </div>
-          <button className="text-[14px] text-[#009F8E] hover:text-[#12C4D3] transition-colors">
+          <Button className="text-[14px] text-[#009F8E] hover:text-[#12C4D3] transition-colors">
             View All
-          </button>
+          </Button>
         </div>
         <div className="space-y-4">
           {department.recentProjects.map((project, index) => (
@@ -970,10 +971,14 @@ export default function DepartmentDetail() {
       <div className="bg-[#121212] rounded-xl p-6 border border-[#333333]">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-[18px] font-semibold text-[#E0E0E0]">Department Employees</h3>
-          <button className="flex items-center gap-2 px-4 py-2 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all text-[14px]">
+          <Button
+            type="button"
+            onClick={() => navigate('../../invite-employee', { relative: 'path' })}
+            className="flex min-h-11 items-center gap-2 rounded-lg bg-[#009F8E] px-4 py-2 text-[14px] text-white transition-colors hover:bg-[#12C4D3]"
+          >
             <UserPlus className="w-4 h-4" />
             Add Employee
-          </button>
+          </Button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
@@ -1044,7 +1049,7 @@ export default function DepartmentDetail() {
                   </td>
                   <td className="py-4 px-4">
                     <div className="flex items-center justify-end gap-2">
-                      <button
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           console.log('Edit employee:', employee.id)
@@ -1052,8 +1057,8 @@ export default function DepartmentDetail() {
                         className="p-2 hover:bg-[#121212] rounded-lg transition-colors"
                       >
                         <Edit className="w-4 h-4 text-[#9CA3AF]" />
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           console.log('Delete employee:', employee.id)
@@ -1061,7 +1066,7 @@ export default function DepartmentDetail() {
                         className="p-2 hover:bg-[#121212] rounded-lg transition-colors"
                       >
                         <Trash2 className="w-4 h-4 text-[#9CA3AF]" />
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>

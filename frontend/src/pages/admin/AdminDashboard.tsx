@@ -1,48 +1,48 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { Building2, MoreVertical, Plus, MessageSquare } from 'lucide-react'
-import { Link } from 'react-router'
+import Button from '../../components/ui/Button.js'
+import StatCard from '../../components/ui/StatCard.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  MessageSquare,
+  MoreVertical,
+  Plus,
+  Users,
+} from 'lucide-react'
+import { Link } from 'react-router'
 import { workspaceFixtures } from '../../lib/workspaceFixtures.js'
 
-const chartColors = ['#009F8E', '#12C4D3', '#FFC107', '#8B5CF6', '#EF4444', '#00BF6B']
-const taskStatusData = ['pending', 'in-progress', 'done', 'overdue', 'on-hold', 'cancelled']
-  .map((status, index) => ({
-    status: status.replace('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    count: workspaceFixtures.tasks.filter((task) => task.status === status).length,
-    color: chartColors[index % chartColors.length] ?? '#009F8E',
-  }))
-  .filter((entry) => entry.count > 0)
-const departmentHeadcount = workspaceFixtures.departments.map((department) => ({
-  name: department.name,
-  employees: department.employeeCount,
-  color: department.color || '#009F8E',
-}))
-const workforceTrend = workspaceFixtures.reportTrends.map((trend) => ({
-  period: trend.period,
-  completed: trend.completed,
-  onTime: trend.onTime,
-}))
-const employeeStatusData = ['active', 'on-leave', 'inactive', 'terminated']
-  .map((status, index) => ({
-    status: status.replace('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    count: workspaceFixtures.employees.filter((employee) => employee.status === status).length,
-    color: chartColors[index % chartColors.length] ?? '#009F8E',
-  }))
-  .filter((entry) => entry.count > 0)
+const summaryStats = [
+  {
+    title: 'Employees',
+    value: workspaceFixtures.employees.length,
+    icon: Users,
+    iconColor: '#009F8E',
+    iconBg: '#009F8E1A',
+  },
+  {
+    title: 'Departments',
+    value: workspaceFixtures.departments.length,
+    icon: Building2,
+    iconColor: '#12C4D3',
+    iconBg: '#12C4D31A',
+  },
+  {
+    title: 'Open tasks',
+    value: workspaceFixtures.tasks.filter((task) => task.status !== 'done').length,
+    icon: ClipboardList,
+    iconColor: '#FFC107',
+    iconBg: '#FFC1071A',
+  },
+  {
+    title: 'Pending leave',
+    value: workspaceFixtures.leaves.filter((leave) => leave.status === 'pending').length,
+    icon: CalendarDays,
+    iconColor: '#8B5CF6',
+    iconBg: '#8B5CF61A',
+  },
+]
 
 const recentTasks = [
   {
@@ -108,157 +108,18 @@ export default function AdminDashboard() {
         <p className="text-[15px] text-[#9CA3AF]">Welcome back! Here's what's happening today.</p>
       </div>
 
-      <section className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2" aria-label="Workforce charts">
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Task completion trend</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">
-              Completed and on-time tasks by reporting period
-            </p>
-          </div>
-          <div className="h-64 min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={workforceTrend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="period" stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                <YAxis stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#1F1F1F',
-                    border: '1px solid #333333',
-                    borderRadius: 8,
-                    color: '#E0E0E0',
-                  }}
-                />
-                <Legend wrapperStyle={{ color: '#9CA3AF', fontSize: 12 }} />
-                <Area
-                  type="monotone"
-                  dataKey="completed"
-                  name="Completed"
-                  stroke="#009F8E"
-                  fill="#009F8E"
-                  fillOpacity={0.18}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="onTime"
-                  name="On time"
-                  stroke="#12C4D3"
-                  fill="#12C4D3"
-                  fillOpacity={0.12}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Employees by department</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Sample headcount distribution</p>
-          </div>
-          <div className="h-64 min-w-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={departmentHeadcount}
-                  dataKey="employees"
-                  nameKey="name"
-                  innerRadius={58}
-                  outerRadius={92}
-                  paddingAngle={3}
-                >
-                  {departmentHeadcount.map((department) => (
-                    <Cell key={department.name} fill={department.color} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#1F1F1F',
-                    border: '1px solid #333333',
-                    borderRadius: 8,
-                    color: '#E0E0E0',
-                  }}
-                />
-                <Legend wrapperStyle={{ color: '#9CA3AF', fontSize: 12 }} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Tasks by status</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">
-              Distribution from the workspace task records
-            </p>
-          </div>
-          <div className="h-64 min-w-0">
-            {taskStatusData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={taskStatusData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="status" stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Bar dataKey="count" name="Tasks" radius={[4, 4, 0, 0]}>
-                    {taskStatusData.map((entry) => (
-                      <Cell key={entry.status} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No task records yet.
-              </p>
-            )}
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Employee status</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">Current workforce record distribution</p>
-          </div>
-          <div className="h-64 min-w-0">
-            {employeeStatusData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={employeeStatusData}
-                    dataKey="count"
-                    nameKey="status"
-                    innerRadius={58}
-                    outerRadius={92}
-                    paddingAngle={3}
-                  >
-                    {employeeStatusData.map((entry) => (
-                      <Cell key={entry.status} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ color: '#9CA3AF', fontSize: 12 }} />
-                </PieChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No employee records yet.
-              </p>
-            )}
-          </div>
-        </article>
+      <section
+        className="mb-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Workforce statistics"
+      >
+        {summaryStats.map((stat) => (
+          <StatCard
+            key={stat.title}
+            {...stat}
+            trendDisplay={false}
+            className="min-h-32"
+          />
+        ))}
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -269,10 +130,10 @@ export default function AdminDashboard() {
               <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Recent Tasks</h2>
               <p className="text-[14px] text-[#9CA3AF] mt-1">Track ongoing project tasks</p>
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+            <Button className="flex items-center gap-2 px-4 py-2 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
               <Plus className="w-4 h-4" />
               Add Task
-            </button>
+            </Button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
@@ -308,9 +169,9 @@ export default function AdminDashboard() {
                     </td>
                     <td className="py-4 px-6 text-[15px] text-[#9CA3AF]">{task.dueDate}</td>
                     <td className="py-4 px-6">
-                      <button className="p-1 hover:bg-[#1F1F1F] rounded transition-colors">
+                      <Button className="p-1 hover:bg-[#1F1F1F] rounded transition-colors">
                         <MoreVertical className="w-4 h-4 text-[#9CA3AF]" />
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -357,7 +218,7 @@ export default function AdminDashboard() {
       {/* Quick Actions */}
       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
         <Link
-          to="employees"
+          to="invite-employee"
           className="p-6 bg-[#121212] border border-[#333333] rounded-xl hover:border-[#009F8E] transition-all duration-200 text-left group"
         >
           <div className="w-12 h-12 rounded-xl bg-[#009F8E1A] flex items-center justify-center mb-4 group-hover:bg-[#009F8E] transition-colors">

@@ -1,3 +1,3 @@
-import useMenue, { MenueProvider } from './useMenue.js'
+import useMenu, { MenuProvider } from './useMenu.js'
 
-export { useMenue, MenueProvider }
+export { useMenu, MenuProvider }

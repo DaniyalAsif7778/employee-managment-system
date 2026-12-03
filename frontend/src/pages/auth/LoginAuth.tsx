@@ -1,7 +1,8 @@
+import Button from '../../components/ui/Button.js'
 import React, { useEffect, useState } from 'react'
 import { IconMail, IconLock, IconEye, IconEyeOff } from '@tabler/icons-react'
 import { useContentByRoleInLogin } from '../../store/useContentByRoleInLogin.js'
-import Input, { inputBase } from '../../componenets/ui/Input.js'
+import Input, { inputBase } from '../../components/ui/Input.js'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Shield, Briefcase, Heart, User, type LucideIcon } from 'lucide-react'
 import { useLogin } from '../../hooks/useAuth.js'
@@ -163,7 +164,7 @@ export default function LoginAuth() {
             const isSelected = selectedRole === role.value
             return (
               <label key={role.value} className="relative cursor-pointer">
-                <input
+                <Input
                   type="radio"
                   value={role.value}
                   checked={isSelected}
@@ -257,7 +258,7 @@ export default function LoginAuth() {
                     `}
             prefix={<IconLock size={16} className="text-text-disabled" />}
             suffix={
-              <button
+              <Button
                 type="button"
                 onClick={() => setShowPw((s) => !s)}
                 className="text-text-disabled"
@@ -265,7 +266,7 @@ export default function LoginAuth() {
                 aria-label={showPw ? 'Hide password' : 'Show password'}
               >
                 {showPw ? <IconEyeOff size={16} /> : <IconEye size={16} />}
-              </button>
+              </Button>
             }
           />
         </div>
@@ -278,7 +279,7 @@ export default function LoginAuth() {
 
         {/* Remember me */}
         <label className="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" {...rememberRegistration} className="w-4 h-4 accent-primary" />
+          <Input type="checkbox" {...rememberRegistration} className="w-4 h-4 accent-primary" />
           <span className="text-[14px] text-[#9CA3AF]">Remember me for 30 days</span>
         </label>
 
@@ -289,14 +290,14 @@ export default function LoginAuth() {
         )}
 
         {/* Submit */}
-        <button
+        <Button
           type="submit"
           disabled={isPending}
           className="w-full h-11 rounded-lg text-white font-semibold text-[15px] transition-all duration-200 mt-2 hover:opacity-90"
           style={{ backgroundColor: activeRole?.color }}
         >
           {isPending ? 'Signing in...' : `Sign in as ${activeRole?.label}`}
-        </button>
+        </Button>
       </form>
   {import.meta.env.DEV  ? (
         <section
@@ -311,14 +312,14 @@ export default function LoginAuth() {
           </div>
           <div className="grid grid-cols-2 gap-2">
             {roles.map((role) => (
-              <button
+              <Button
                 key={role.value}
                 type="button"
                 onClick={() => openRolePreview(role.value)}
                 className="rounded-lg border border-[#333333] bg-[#121212] px-3 py-2.5 text-left text-xs font-medium text-[#E0E0E0] transition hover:border-primary hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Preview {role.label}
-              </button>
+              </Button>
             ))}
           </div>
         </section>

@@ -1,5 +1,7 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Calendar, Plus, X, Trash2 } from 'lucide-react'
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 import { useState } from 'react'
 
 const leaveBalance = {
@@ -120,13 +122,13 @@ export default function EmployeeLeave() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Leave Management</h1>
           <p className="text-[15px] text-[#9CA3AF]">Request and track your time off</p>
         </div>
-        <button
+        <Button
           onClick={() => setShowRequestModal(true)}
           className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium"
         >
           <Plus className="w-4 h-4" />
           Request Leave
-        </button>
+        </Button>
       </div>
 
       {/* Leave Balance */}
@@ -223,12 +225,12 @@ export default function EmployeeLeave() {
                       </td>
                       <td className="px-6 py-4">
                         {leave.status === 'pending' && (
-                          <button
+                          <Button
                             onClick={() => setShowDeleteConfirm(leave.id)}
                             className="p-1.5 hover:bg-[#EF44441A] rounded-lg transition-colors group"
                           >
                             <Trash2 className="w-4 h-4 text-[#6B7280] group-hover:text-[#EF4444] transition-colors" />
-                          </button>
+                          </Button>
                         )}
                       </td>
                     </tr>
@@ -281,7 +283,7 @@ export default function EmployeeLeave() {
           <div className="bg-[#121212] rounded-2xl border border-[#333333] w-full max-w-md shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-[#333333]">
               <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Request Leave</h2>
-              <button
+              <Button
                 onClick={() => {
                   setShowRequestModal(false)
                   setFormError('')
@@ -289,7 +291,7 @@ export default function EmployeeLeave() {
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
@@ -313,7 +315,7 @@ export default function EmployeeLeave() {
                   <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                     Start Date
                   </label>
-                  <input
+                  <Input
                     type="date"
                     value={form.startDate}
                     onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))}
@@ -324,7 +326,7 @@ export default function EmployeeLeave() {
                   <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                     End Date
                   </label>
-                  <input
+                  <Input
                     type="date"
                     value={form.endDate}
                     min={form.startDate}
@@ -358,7 +360,7 @@ export default function EmployeeLeave() {
               {formError && <p className="text-[14px] text-[#EF4444]">{formError}</p>}
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => {
                   setShowRequestModal(false)
                   setFormError('')
@@ -366,13 +368,13 @@ export default function EmployeeLeave() {
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleSubmit}
                 className="flex-1 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium"
               >
                 Submit Request
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -390,18 +392,18 @@ export default function EmployeeLeave() {
               Are you sure you want to cancel this pending leave request?
             </p>
             <div className="flex gap-3">
-              <button
+              <Button
                 onClick={() => setShowDeleteConfirm(null)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Keep It
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => handleCancel(showDeleteConfirm)}
                 className="flex-1 px-4 py-2.5 bg-[#EF4444] text-white rounded-lg hover:bg-[#DC2626] transition-all duration-200 text-[15px] font-medium"
               >
                 Cancel Request
-              </button>
+              </Button>
             </div>
           </div>
         </div>

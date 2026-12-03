@@ -1,24 +1,24 @@
 import Login from './Login.js'
 import Settings from './Settings.js'
-import Singup from './Singup.js'
+import Signup from './Signup.js'
 import UpdateProfile from './UpdateProfile.js'
 import AdminDashboard from './admin/AdminDashboard.js'
-import AdminDepartment from './admin/AdminDepartments.js'
+import AdminDepartments from './admin/AdminDepartments.js'
 import AdminEmployees from './admin/AdminEmployees.js'
 import AdminProfile from './admin/AdminProfile.js'
 import AdminReports from './admin/AdminReports.js'
 import AdminTasks from './admin/AdminTasks.js'
-import AdminAnnocment from './admin/AdminAnnouncements.js'
+import AdminAnnouncements from './admin/AdminAnnouncements.js'
 import AdminOrganizations from './admin/AdminOrganizations.js'
 import AdminMessages from './admin/AdminMessages.js'
 import AdminNotifications from './admin/AdminNotifications.js'
 import AdminSettings from './admin/AdminSettings.js'
-import Annoucments from './employee/EmployeeAnnouncements.js'
-import Colleagues from './employee/EmployeeColleagues.js'
-import EmpolyDashboard from './employee/EmployeeDashboard.js'
-import Leave from './employee/EmployeeLeave.js'
-import Schedule from './employee/EmployeeSchedule.js'
-import Tasks from './employee/EmployeeTasks.js'
+import EmployeeAnnouncements from './employee/EmployeeAnnouncements.js'
+import EmployeeColleagues from './employee/EmployeeColleagues.js'
+import EmployeeDashboard from './employee/EmployeeDashboard.js'
+import EmployeeLeave from './employee/EmployeeLeave.js'
+import EmployeeSchedule from './employee/EmployeeSchedule.js'
+import EmployeeTasks from './employee/EmployeeTasks.js'
 import EmployeeMessages from './employee/EmployeeMessages.js'
 import EmployeeNotifications from './employee/EmployeeNotifications.js'
 import EmployeeProfile from './employee/EmployeeProfile.js'
@@ -42,36 +42,35 @@ import HRNotifications from './hr/HRNotifications.js'
 import HRProfile from './hr/HRProfile.js'
 import InviteEmployee from './admin/InviteEmployee.js'
 import ForgotPassword from './auth/ForgotPassword.js'
-import VerifyOtp from './auth/VerifyOtp.js'
 import ResetPassword from './auth/ResetPassword.js'
 import VerifyPasswordOtp from './auth/VerifyPasswordOtp.js'
 import AuthErrorScreen from './auth/AuthErrorScreen.js'
 import AcceptInvitation from './auth/AcceptInvitation.js'
-import SendVerification from './auth/SendEmail.js'
-import VerifyEmailToken from './auth/VerifyOtp.js'
+import SendVerificationEmail from './auth/SendVerificationEmail.js'
+import VerifyEmailOtp from './auth/VerifyEmailOtp.js'
 
 export {
   Login,
   Settings,
-  Singup,
+  Signup,
   UpdateProfile,
   AdminDashboard,
-  AdminDepartment,
+  AdminDepartments,
   AdminEmployees,
   AdminProfile,
   AdminReports,
   AdminTasks,
-  AdminAnnocment,
+  AdminAnnouncements,
   AdminOrganizations,
   AdminMessages,
   AdminNotifications,
   AdminSettings,
-  Annoucments,
-  Colleagues,
-  EmpolyDashboard,
-  Leave,
-  Schedule,
-  Tasks,
+  EmployeeAnnouncements,
+  EmployeeColleagues,
+  EmployeeDashboard,
+  EmployeeLeave,
+  EmployeeSchedule,
+  EmployeeTasks,
   EmployeeMessages,
   EmployeeNotifications,
   EmployeeProfile,
@@ -95,11 +94,10 @@ export {
   HRProfile,
   InviteEmployee,
   ForgotPassword,
-  VerifyOtp,
-  SendVerification,
   ResetPassword,
   VerifyPasswordOtp,
   AuthErrorScreen,
   AcceptInvitation,
-  VerifyEmailToken,
+  SendVerificationEmail,
+  VerifyEmailOtp,
 }

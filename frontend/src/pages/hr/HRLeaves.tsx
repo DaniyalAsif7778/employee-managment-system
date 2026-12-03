@@ -1,6 +1,7 @@
+import Button from '../../components/ui/Button.js'
 import { Calendar, CheckCircle, XCircle, Clock } from 'lucide-react'
 import { useState } from 'react'
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 
 type LeaveStatus = 'pending' | 'approved' | 'rejected'
 
@@ -250,7 +251,7 @@ export default function HRLeaves() {
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 mb-6">
         {tabs.map((tab) => (
-          <button
+          <Button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
@@ -260,7 +261,7 @@ export default function HRLeaves() {
             }`}
           >
             {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -326,20 +327,20 @@ export default function HRLeaves() {
                   <td className="px-6 py-4">
                     {leave.status === 'pending' && (
                       <div className="flex items-center gap-2">
-                        <button
+                        <Button
                           onClick={() => approve(leave.id)}
                           className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#00BF6B]/15 text-[#00BF6B] hover:bg-[#00BF6B]/30 transition-colors text-[13px] font-medium"
                         >
                           <CheckCircle className="w-3.5 h-3.5" />
                           Approve
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() => reject(leave.id)}
                           className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#EF4444]/15 text-[#EF4444] hover:bg-[#EF4444]/30 transition-colors text-[13px] font-medium"
                         >
                           <XCircle className="w-3.5 h-3.5" />
                           Reject
-                        </button>
+                        </Button>
                       </div>
                     )}
                     {leave.status !== 'pending' && (

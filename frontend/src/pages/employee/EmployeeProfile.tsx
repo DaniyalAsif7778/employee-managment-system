@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Mail, Phone, MapPin, Calendar, Building2, Save, Edit2, Lock } from 'lucide-react'
 import { useState } from 'react'
 
@@ -82,7 +84,7 @@ export default function EmployeeProfile() {
             <div className="border-b border-[#333333] px-6">
               <div className="flex gap-6">
                 {tabs.map((tab) => (
-                  <button
+                  <Button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`py-4 text-[15px] font-medium border-b-2 transition-colors ${
@@ -92,7 +94,7 @@ export default function EmployeeProfile() {
                     }`}
                   >
                     {tab.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -102,13 +104,13 @@ export default function EmployeeProfile() {
               <div className="p-8">
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Personal Information</h2>
-                  <button
+                  <Button
                     onClick={() => setIsEditing(!isEditing)}
                     className="flex items-center gap-2 px-4 py-2 text-[15px] font-medium text-[#009F8E] hover:text-[#12C4D3] transition-colors"
                   >
                     <Edit2 className="w-4 h-4" />
                     {isEditing ? 'Cancel' : 'Edit'}
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="space-y-6">
@@ -117,7 +119,7 @@ export default function EmployeeProfile() {
                       <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                         First Name
                       </label>
-                      <input
+                      <Input
                         type="text"
                         defaultValue="John"
                         disabled={!isEditing}
@@ -128,7 +130,7 @@ export default function EmployeeProfile() {
                       <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                         Last Name
                       </label>
-                      <input
+                      <Input
                         type="text"
                         defaultValue="Smith"
                         disabled={!isEditing}
@@ -141,7 +143,7 @@ export default function EmployeeProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Email Address
                     </label>
-                    <input
+                    <Input
                       type="email"
                       defaultValue="john.smith@company.com"
                       disabled={!isEditing}
@@ -153,7 +155,7 @@ export default function EmployeeProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Phone Number
                     </label>
-                    <input
+                    <Input
                       type="tel"
                       defaultValue="+1 (555) 123-4567"
                       disabled={!isEditing}
@@ -165,7 +167,7 @@ export default function EmployeeProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Location
                     </label>
-                    <input
+                    <Input
                       type="text"
                       defaultValue="San Francisco, CA"
                       disabled={!isEditing}
@@ -184,10 +186,10 @@ export default function EmployeeProfile() {
                   </div>
 
                   {isEditing && (
-                    <button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+                    <Button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
                       <Save className="w-4 h-4" />
                       Save Changes
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -205,7 +207,7 @@ export default function EmployeeProfile() {
                         <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                           Current Password
                         </label>
-                        <input
+                        <Input
                           type="password"
                           placeholder="Enter current password"
                           className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
@@ -215,7 +217,7 @@ export default function EmployeeProfile() {
                         <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                           New Password
                         </label>
-                        <input
+                        <Input
                           type="password"
                           placeholder="Enter new password"
                           className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
@@ -225,16 +227,16 @@ export default function EmployeeProfile() {
                         <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                           Confirm New Password
                         </label>
-                        <input
+                        <Input
                           type="password"
                           placeholder="Confirm new password"
                           className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
                         />
                       </div>
-                      <button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+                      <Button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
                         <Lock className="w-4 h-4" />
                         Update Password
-                      </button>
+                      </Button>
                     </div>
                   </div>
 
@@ -250,7 +252,7 @@ export default function EmployeeProfile() {
                         </p>
                       </div>
                       <label className="relative inline-block w-12 h-6">
-                        <input type="checkbox" className="sr-only peer" />
+                        <Input type="checkbox" className="sr-only peer" />
                         <div className="w-full h-full bg-[#333333] rounded-full peer-checked:bg-[#009F8E] transition-colors cursor-pointer"></div>
                         <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
                       </label>

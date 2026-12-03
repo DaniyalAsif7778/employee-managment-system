@@ -1,4 +1,6 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 import { Search, Mail, Phone, TrendingUp, CheckSquare } from 'lucide-react'
 import { useState } from 'react'
 
@@ -129,7 +131,7 @@ export default function ManagerTeam() {
       <div className="bg-[#121212] rounded-xl border border-[#333333] p-4 mb-6">
         <div className="relative max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-          <input
+          <Input
             type="text"
             placeholder="Search team members..."
             value={search}
@@ -218,12 +220,12 @@ export default function ManagerTeam() {
             className="absolute right-0 top-0 h-full w-80 bg-[#121212] border-l border-[#333333] p-6 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
+            <Button
               onClick={() => setSelectedMember(null)}
               className="text-[#9CA3AF] hover:text-[#E0E0E0] mb-6 text-[14px] font-medium"
             >
               ← Close
-            </button>
+            </Button>
             <div className="text-center mb-6">
               <div className="w-20 h-20 rounded-full bg-[#8B5CF6] flex items-center justify-center mx-auto mb-3">
                 <span className="text-white text-[24px] font-medium">{selectedMember.avatar}</span>
@@ -256,9 +258,9 @@ export default function ManagerTeam() {
                 <div className="text-[14px] text-[#9CA3AF]">{selectedMember.phone}</div>
               </div>
 
-              <button className="w-full py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors text-[15px] font-medium">
+              <Button className="w-full py-2.5 bg-[#8B5CF6] text-white rounded-lg hover:bg-[#7C3AED] transition-colors text-[15px] font-medium">
                 Send Message
-              </button>
+              </Button>
             </div>
           </div>
         </div>

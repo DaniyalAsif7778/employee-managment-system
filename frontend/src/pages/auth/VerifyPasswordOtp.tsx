@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowLeft, MailCheck } from 'lucide-react'
@@ -84,13 +85,13 @@ export default function VerifyPasswordOtp() {
               {error}
             </p>
           ) : null}
-          <button
+          <Button
             type="submit"
             disabled={!email || otp.length !== 6}
             className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-primary-fg transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending ? 'Verifying...' : 'Verify code'} 
-          </button>
+          </Button>
         </form>
       </section>
     </main>

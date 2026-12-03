@@ -1,7 +1,7 @@
 import { Shield, Briefcase, Heart, User } from 'lucide-react'
 import LoginAuth from './auth/LoginAuth.js'
 import { useContentByRoleInLogin } from '../store/useContentByRoleInLogin.js'
-import type { UserRoleOption } from '../types/singupTypes.js'
+import type { UserRoleOption } from '../types/signupTypes.js'
 import wordmarkLogo from '../assets/logo-dark.svg'
 const roles: UserRoleOption[] = [
   {

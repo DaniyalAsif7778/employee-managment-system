@@ -1,7 +1,7 @@
 import React from 'react'
 import UpdateProfile from './UpdateProfile.js'
-import ChangePassword from '../componenets/ui/ChangePassword.js'
-// import Delete from "../componenets/ui/Delete.js";
+import ChangePassword from '../components/ui/ChangePassword.js'
+// import Delete from "../components/ui/Delete.js";
 const Settings = () => {
   return (
     <div>

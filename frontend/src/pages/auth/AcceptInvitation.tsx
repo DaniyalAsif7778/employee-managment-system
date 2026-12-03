@@ -1,7 +1,8 @@
+import Button from '../../components/ui/Button.js'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import Input from '../../componenets/ui/Input.js'
+import Input from '../../components/ui/Input.js'
 import { useAcceptEmployeeInvitation, getEmployeeInvitation } from '../../hooks/useAuth.js'
 import { apiErrorMessage } from '../../utils/apiErrorMessage.js'
 
@@ -104,12 +105,12 @@ export default function AcceptInvitation() {
               {apiErrorMessage(acceptInvitation.error, 'The invitation could not be accepted.')}
             </p>
           )}
-          <button
+          <Button
             className="w-full rounded-md bg-primary px-4 py-3 font-medium text-primary-fg disabled:opacity-60"
             disabled={acceptInvitation.isPending}
           >
             {acceptInvitation.isPending ? 'Setting password...' : 'Set password and continue'}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Plus, Megaphone, Clock, Users, Pin, MoreVertical, X, Trash2, Edit } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
 
@@ -141,13 +143,13 @@ export default function AdminAnnouncements() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Announcements</h1>
           <p className="text-[15px] text-[#9CA3AF]">Create and manage company announcements</p>
         </div>
-        <button
+        <Button
           onClick={() => setShowNewModal(true)}
           className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium"
         >
           <Plus className="w-4 h-4" />
           New Announcement
-        </button>
+        </Button>
       </div>
 
       {/* Stats */}
@@ -197,7 +199,7 @@ export default function AdminAnnouncements() {
       {/* Category Filters */}
       <div className="mb-6 flex items-center gap-2 flex-wrap">
         {categories.map((category) => (
-          <button
+          <Button
             key={category}
             onClick={() => setSelectedCategory(category)}
             className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
@@ -207,7 +209,7 @@ export default function AdminAnnouncements() {
             }`}
           >
             {category}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -267,17 +269,17 @@ export default function AdminAnnouncements() {
 
                 {/* Three-dots menu */}
                 <div className="relative">
-                  <button
+                  <Button
                     onClick={() =>
                       setOpenDropdown(openDropdown === announcement.id ? null : announcement.id)
                     }
                     className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors opacity-0 group-hover:opacity-100"
                   >
                     <MoreVertical className="w-4 h-4 text-[#9CA3AF]" />
-                  </button>
+                  </Button>
                   {openDropdown === announcement.id && (
                     <div className="absolute right-0 top-10 w-44 bg-[#1F1F1F] border border-[#333333] rounded-xl shadow-xl z-20 overflow-hidden">
-                      <button
+                      <Button
                         onClick={() => {
                           setEditingAnnouncement({ ...announcement })
                           setOpenDropdown(null)
@@ -286,15 +288,15 @@ export default function AdminAnnouncements() {
                       >
                         <Edit className="w-4 h-4 text-[#9CA3AF]" />
                         Edit
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => togglePin(announcement.id)}
                         className="w-full flex items-center gap-3 px-4 py-3 text-[14px] text-[#E0E0E0] hover:bg-[#2A2A2A] transition-colors"
                       >
                         <Pin className="w-4 h-4 text-[#9CA3AF]" />
                         {announcement.isPinned ? 'Unpin' : 'Pin'}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={() => {
                           setShowDeleteConfirm(announcement.id)
                           setOpenDropdown(null)
@@ -303,7 +305,7 @@ export default function AdminAnnouncements() {
                       >
                         <Trash2 className="w-4 h-4" />
                         Delete
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>
@@ -319,17 +321,17 @@ export default function AdminAnnouncements() {
           <div className="bg-[#121212] rounded-2xl border border-[#333333] w-full max-w-lg shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-[#333333]">
               <h2 className="text-[20px] font-semibold text-[#E0E0E0]">New Announcement</h2>
-              <button
+              <Button
                 onClick={() => setShowNewModal(false)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">Title</label>
-                <input
+                <Input
                   type="text"
                   value={newForm.title}
                   onChange={(e) => setNewForm((f) => ({ ...f, title: e.target.value }))}
@@ -366,7 +368,7 @@ export default function AdminAnnouncements() {
                 </select>
               </div>
               <label className="flex items-center gap-3 cursor-pointer">
-                <input
+                <Input
                   type="checkbox"
                   checked={newForm.isPinned}
                   onChange={(e) => setNewForm((f) => ({ ...f, isPinned: e.target.checked }))}
@@ -376,19 +378,19 @@ export default function AdminAnnouncements() {
               </label>
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => setShowNewModal(false)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleCreate}
                 disabled={!newForm.title.trim() || !newForm.content.trim()}
                 className="flex-1 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Publish
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -400,17 +402,17 @@ export default function AdminAnnouncements() {
           <div className="bg-[#121212] rounded-2xl border border-[#333333] w-full max-w-lg shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-[#333333]">
               <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Edit Announcement</h2>
-              <button
+              <Button
                 onClick={() => setEditingAnnouncement(null)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">Title</label>
-                <input
+                <Input
                   type="text"
                   value={editingAnnouncement.title}
                   onChange={(e) =>
@@ -452,18 +454,18 @@ export default function AdminAnnouncements() {
               </div>
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => setEditingAnnouncement(null)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleSaveEdit}
                 className="flex-1 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium"
               >
                 Save Changes
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -481,18 +483,18 @@ export default function AdminAnnouncements() {
               This action cannot be undone. The announcement will be permanently removed.
             </p>
             <div className="flex gap-3">
-              <button
+              <Button
                 onClick={() => setShowDeleteConfirm(null)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => handleDelete(showDeleteConfirm)}
                 className="flex-1 px-4 py-2.5 bg-[#EF4444] text-white rounded-lg hover:bg-[#DC2626] transition-all duration-200 text-[15px] font-medium"
               >
                 Delete
-              </button>
+              </Button>
             </div>
           </div>
         </div>

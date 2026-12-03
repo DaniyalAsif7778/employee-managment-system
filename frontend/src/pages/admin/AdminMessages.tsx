@@ -1,6 +1,8 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Search, Send, Paperclip, MoreVertical, Phone, Video, Info } from 'lucide-react'
 import { useState } from 'react'
-import MessageProfileSettings from '../../componenets/ui/MessageProfileSettings.js'
+import MessageProfileSettings from '../../components/ui/MessageProfileSettings.js'
 
 const conversations = [
   {
@@ -121,7 +123,7 @@ export default function AdminMessages() {
               <h2 className="text-[20px] font-semibold text-[#E0E0E0] mb-4">Messages</h2>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                <input
+                <Input
                   type="text"
                   placeholder="Search messages..."
                   value={searchTerm}
@@ -134,7 +136,7 @@ export default function AdminMessages() {
             {/* Conversations */}
             <div className="flex-1 overflow-y-auto">
               {filteredConversations.map((conv) => (
-                <button
+                <Button
                   key={conv.id}
                   onClick={() => setSelectedConversation(conv)}
                   className={`w-full p-4 flex items-start gap-3 hover:bg-[#1F1F1F] transition-colors border-b border-[#333333] ${
@@ -170,7 +172,7 @@ export default function AdminMessages() {
                       )}
                     </div>
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -201,19 +203,19 @@ export default function AdminMessages() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
                   <Phone className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
+                </Button>
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
                   <Video className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={() => setShowProfileSettings(true)}
                   className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
                   title="Chat settings"
                 >
                   <Info className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -247,9 +249,9 @@ export default function AdminMessages() {
             {/* Message Input */}
             <div className="p-4 border-t border-[#333333]">
               <div className="flex items-end gap-3">
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors flex-shrink-0">
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors flex-shrink-0">
                   <Paperclip className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
+                </Button>
                 <div className="flex-1 relative">
                   <textarea
                     value={messageText}
@@ -266,9 +268,9 @@ export default function AdminMessages() {
                     }}
                   />
                 </div>
-                <button className="p-3 bg-[#009F8E] hover:bg-[#12C4D3] rounded-lg transition-all duration-200 flex-shrink-0">
+                <Button className="p-3 bg-[#009F8E] hover:bg-[#12C4D3] rounded-lg transition-all duration-200 flex-shrink-0">
                   <Send className="w-5 h-5 text-white" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>

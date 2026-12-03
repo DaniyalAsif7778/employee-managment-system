@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import { CheckCircle, XCircle, Clock, Filter } from 'lucide-react'
 import { useState } from 'react'
 
@@ -108,7 +109,7 @@ export default function ManagerLeaveApprovals() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-6 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
         <div className="bg-[#121212] rounded-xl p-5 border border-[#333333]">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-lg bg-[#FFC1071A] flex items-center justify-center">
@@ -139,9 +140,9 @@ export default function ManagerLeaveApprovals() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 mb-6">
+      <div className="mb-6 flex flex-wrap items-center gap-2">
         {(['all', 'pending', 'approved', 'rejected'] as const).map((f) => (
-          <button
+          <Button
             key={f}
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-lg text-[15px] font-medium capitalize transition-all duration-200 ${
@@ -151,7 +152,7 @@ export default function ManagerLeaveApprovals() {
             }`}
           >
             {f}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -167,7 +168,7 @@ export default function ManagerLeaveApprovals() {
               className="bg-[#121212] rounded-xl border border-[#333333] overflow-hidden"
             >
               <div
-                className="flex items-center gap-4 p-5 cursor-pointer hover:bg-[#1A1A1A] transition-colors"
+                className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#1A1A1A] sm:flex-row sm:items-center sm:gap-4 sm:p-5"
                 onClick={() => setExpandedId(isExpanded ? null : leave.id)}
               >
                 <div className="w-10 h-10 rounded-full bg-[#8B5CF6] flex items-center justify-center flex-shrink-0">
@@ -187,10 +188,10 @@ export default function ManagerLeaveApprovals() {
                     {leave.from} → {leave.to} · {leave.days} day{leave.days !== 1 ? 's' : ''}
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:ml-auto sm:gap-3">
                   {leave.status === 'pending' ? (
                     <>
-                      <button
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           handleAction(leave.id, 'approved')
@@ -198,8 +199,8 @@ export default function ManagerLeaveApprovals() {
                         className="flex items-center gap-1.5 px-3 py-1.5 bg-[#00BF6B1A] text-[#00BF6B] rounded-lg hover:bg-[#00BF6B] hover:text-white transition-all duration-200 text-[14px] font-medium"
                       >
                         <CheckCircle className="w-4 h-4" /> Approve
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           handleAction(leave.id, 'rejected')
@@ -207,7 +208,7 @@ export default function ManagerLeaveApprovals() {
                         className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EF44441A] text-[#EF4444] rounded-lg hover:bg-[#EF4444] hover:text-white transition-all duration-200 text-[14px] font-medium"
                       >
                         <XCircle className="w-4 h-4" /> Reject
-                      </button>
+                      </Button>
                     </>
                   ) : (
                     <span

@@ -1,3 +1,4 @@
+import Button from '../../components/ui/Button.js'
 import { Bell, CheckCheck, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -131,13 +132,13 @@ export default function ManagerNotifications() {
             Stay updated with your team activities and alerts
           </p>
         </div>
-        <button
+        <Button
           onClick={markAllRead}
           className="flex items-center gap-2 px-4 py-2 bg-[#121212] border border-[#333333] text-[#E0E0E0] rounded-lg hover:bg-[#1F1F1F] transition-all duration-200 text-[15px] font-medium"
         >
           <CheckCheck className="w-4 h-4" />
           Mark all as read
-        </button>
+        </Button>
       </div>
 
       {/* Stats */}
@@ -188,7 +189,7 @@ export default function ManagerNotifications() {
           <Bell className="w-4 h-4 text-[#9CA3AF]" />
           <div className="flex gap-2">
             {filterOptions.map((filter) => (
-              <button
+              <Button
                 key={filter}
                 onClick={() => setSelectedFilter(filter)}
                 className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
@@ -198,7 +199,7 @@ export default function ManagerNotifications() {
                 }`}
               >
                 {filter}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -237,12 +238,12 @@ export default function ManagerNotifications() {
                     </p>
                     <p className="text-[13px] text-[#6B7280] mt-2">{notification.timestamp}</p>
                   </div>
-                  <button
+                  <Button
                     onClick={() => deleteNotification(notification.id)}
                     className="p-2 hover:bg-[#2A2A2A] rounded-lg transition-colors ml-4"
                   >
                     <Trash2 className="w-4 h-4 text-[#EF4444]" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

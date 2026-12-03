@@ -1,6 +1,7 @@
+import Button from '../../components/ui/Button.js'
 import { useLocation } from 'react-router'
 import { useForm } from 'react-hook-form'
-import Input from '../../componenets/ui/Input.js'
+import Input from '../../components/ui/Input.js'
 import { LockKeyhole } from 'lucide-react'
 import { useResetPassword } from '../../hooks/useAuth.js'
 type ResetPasswordForm = { password: string; confirmPassword: string }
@@ -50,13 +51,13 @@ export default function ResetPassword() {
             })}
             error={errors.confirmPassword?.message}
           />
-          <button
+          <Button
             className="w-full rounded-md bg-primary px-4 py-3 font-medium text-primary-fg disabled:opacity-60"
             disabled={!!errors.password || !!errors.confirmPassword}
             type="submit"
           >
             {isPending ? 'Resetting...' : 'Reset password'}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

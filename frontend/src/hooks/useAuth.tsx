@@ -4,7 +4,7 @@ import {
   getEmployeeInvitation,
   sendVerificationEmail,
   loginUser,
-  registerUser,
+  registerOrganization,
   requestPasswordResetOtp,
   resetPassword,
   verifyPasswordResetOtp,
@@ -13,7 +13,6 @@ import {
 import type {
   AcceptEmployeeInvitationRequest,
   EmailRequest,
-  InviteEmployeeRequest,
   LoginCredentials,
   PasswordResetOtpRequest,
   RegistrationData,
@@ -22,13 +21,13 @@ import type {
 } from '../types.js'
 import { useNavigate } from 'react-router'
 
-export const useRegister = () => {
+export const useRegisterOrganization = () => {
   const navigate = useNavigate()
 
   const { mutate, isPending, isError, error } = useMutation({
-    mutationKey: ['register'],
+    mutationKey: ['register-organization'],
     mutationFn: (registration: RegistrationData) =>
-      registerUser({
+      registerOrganization({
         fullName: registration.fullName,
         email: registration.email,
         password: registration.password,
@@ -97,18 +96,13 @@ export const useResetPassword = () => {
 
 export const useSendVerificationEmail = () =>
   useMutation({
-    mutationKey: ['invite-employee'],
-    mutationFn: (data: InviteEmployeeRequest) => sendVerificationEmail(data),
+    mutationKey: ['send-verification-email'],
+    mutationFn: (data: EmailRequest) => sendVerificationEmail(data),
   })
 export const useVerifyEmailOtp = () =>
   useMutation({
     mutationKey: ['verify-email-otp'],
     mutationFn: (data: VerifyEmailTokenRequest) => verifyEmailOtp(data),
-  })
-export const useInviteEmployee = () =>
-  useMutation({
-    mutationKey: ['invite-employee'],
-    mutationFn: (data: InviteEmployeeRequest) => sendVerificationEmail(data),
   })
 export const useAcceptEmployeeInvitation = () =>
   useMutation({

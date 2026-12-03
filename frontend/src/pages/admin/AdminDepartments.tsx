@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Plus, Users, TrendingUp, MoreVertical, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -95,10 +97,10 @@ export default function AdminDepartments() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Departments</h1>
           <p className="text-[15px] text-[#9CA3AF]">Manage company departments and teams</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+        <Button className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
           <Plus className="w-4 h-4" />
           Add Department
-        </button>
+        </Button>
       </div>
 
       {/* Search & Stats */}
@@ -106,7 +108,7 @@ export default function AdminDepartments() {
         <div className="lg:col-span-1">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-            <input
+            <Input
               type="text"
               placeholder="Search departments..."
               value={searchTerm}
@@ -115,7 +117,7 @@ export default function AdminDepartments() {
             />
           </div>
         </div>
-        <div className="lg:col-span-3 grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-3">
           <div className="bg-[#121212] rounded-xl p-4 border border-[#333333]">
             <p className="text-[13px] text-[#9CA3AF] mb-1">Total Departments</p>
             <p className="text-[24px] font-semibold text-[#E0E0E0]">{departments.length}</p>
@@ -154,9 +156,9 @@ export default function AdminDepartments() {
                   <h3 className="text-[18px] font-semibold text-[#E0E0E0] mb-1">{dept.name}</h3>
                   <p className="text-[14px] text-[#9CA3AF]">{dept.manager}</p>
                 </div>
-                <button className="p-1.5 hover:bg-[#1F1F1F] rounded-lg transition-colors opacity-0 group-hover:opacity-100">
+                <Button className="p-1.5 hover:bg-[#1F1F1F] rounded-lg transition-colors opacity-0 group-hover:opacity-100">
                   <MoreVertical className="w-4 h-4 text-[#9CA3AF]" />
-                </button>
+                </Button>
               </div>
 
               {/* Stats */}
@@ -195,7 +197,7 @@ export default function AdminDepartments() {
               </div>
 
               {/* Action Button */}
-              <button
+              <Button
                 className="mt-4 w-full py-2 text-[15px] font-medium text-[#009F8E] hover:text-[#12C4D3] transition-colors"
                 onClick={(e) => {
                   e.stopPropagation()
@@ -203,7 +205,7 @@ export default function AdminDepartments() {
                 }}
               >
                 View Details
-              </button>
+              </Button>
             </div>
           </div>
         ))}

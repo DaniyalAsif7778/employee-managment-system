@@ -579,6 +579,8 @@ const ResetUserPassword = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, { message: 'Password updated successfully' }));
 });
 
+// Invitation Controllers start from here
+
 export {
   login,
   getCurrentUser,

@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Mail, Phone, MapPin, Calendar, Building2, Save, Edit2, Lock } from 'lucide-react'
 import { useState } from 'react'
 
@@ -112,7 +114,7 @@ export default function HRProfile() {
             <div className="border-b border-[#333333] px-6">
               <div className="flex gap-6">
                 {tabs.map((tab) => (
-                  <button
+                  <Button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`py-4 text-[15px] font-medium border-b-2 transition-colors ${
@@ -122,7 +124,7 @@ export default function HRProfile() {
                     }`}
                   >
                     {tab.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -132,28 +134,28 @@ export default function HRProfile() {
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Personal Information</h2>
                   {!isEditing ? (
-                    <button
+                    <Button
                       onClick={() => setIsEditing(true)}
                       className="flex items-center gap-2 px-4 py-2 text-[15px] font-medium text-[#EC4899] hover:text-[#DB2777] transition-colors"
                     >
                       <Edit2 className="w-4 h-4" />
                       Edit
-                    </button>
+                    </Button>
                   ) : (
                     <div className="flex items-center gap-3">
-                      <button
+                      <Button
                         onClick={handleCancel}
                         className="px-4 py-2 text-[15px] font-medium text-[#9CA3AF] hover:text-[#E0E0E0] transition-colors border border-[#333333] rounded-lg hover:bg-[#1F1F1F]"
                       >
                         Cancel
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={handleSave}
                         className="flex items-center gap-2 px-4 py-2 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium"
                       >
                         <Save className="w-4 h-4" />
                         Save
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>
@@ -164,7 +166,7 @@ export default function HRProfile() {
                       <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                         First Name
                       </label>
-                      <input
+                      <Input
                         type="text"
                         value={form.firstName}
                         onChange={(e) => setForm((f) => ({ ...f, firstName: e.target.value }))}
@@ -176,7 +178,7 @@ export default function HRProfile() {
                       <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                         Last Name
                       </label>
-                      <input
+                      <Input
                         type="text"
                         value={form.lastName}
                         onChange={(e) => setForm((f) => ({ ...f, lastName: e.target.value }))}
@@ -190,7 +192,7 @@ export default function HRProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Email Address
                     </label>
-                    <input
+                    <Input
                       type="email"
                       value={form.email}
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
@@ -203,7 +205,7 @@ export default function HRProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Phone Number
                     </label>
-                    <input
+                    <Input
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
@@ -216,7 +218,7 @@ export default function HRProfile() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Location
                     </label>
-                    <input
+                    <Input
                       type="text"
                       value={form.location}
                       onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
@@ -250,7 +252,7 @@ export default function HRProfile() {
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                        <input
+                        <Input
                           type="password"
                           value={currentPassword}
                           onChange={(e) => setCurrentPassword(e.target.value)}
@@ -265,7 +267,7 @@ export default function HRProfile() {
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                        <input
+                        <Input
                           type="password"
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
@@ -280,7 +282,7 @@ export default function HRProfile() {
                       </label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                        <input
+                        <Input
                           type="password"
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
@@ -289,9 +291,9 @@ export default function HRProfile() {
                         />
                       </div>
                     </div>
-                    <button className="px-6 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium">
+                    <Button className="px-6 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium">
                       Update Password
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -311,14 +313,14 @@ export default function HRProfile() {
                         {twoFAEnabled ? 'Currently enabled' : 'Currently disabled'}
                       </p>
                     </div>
-                    <button
+                    <Button
                       onClick={() => setTwoFAEnabled(!twoFAEnabled)}
                       className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${twoFAEnabled ? 'bg-[#EC4899]' : 'bg-[#333333]'}`}
                     >
                       <span
                         className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${twoFAEnabled ? 'translate-x-6' : 'translate-x-1'}`}
                       />
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>

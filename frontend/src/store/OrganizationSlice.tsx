@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import type { Organization } from '../types/singupTypes.js'
+import type { Organization } from '../types/signupTypes.js'
 
 export const useOrganizationSlice = create<Organization>((set) => ({
   orgName: '',

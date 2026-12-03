@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Search, Send, Phone, Video, Info } from 'lucide-react'
 import { useState } from 'react'
 
@@ -177,7 +179,7 @@ export default function HRMessages() {
               <h2 className="text-[20px] font-semibold text-[#E0E0E0] mb-4">Messages</h2>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                <input
+                <Input
                   type="text"
                   placeholder="Search messages..."
                   value={searchTerm}
@@ -188,7 +190,7 @@ export default function HRMessages() {
             </div>
             <div className="flex-1 overflow-y-auto">
               {filteredConversations.map((conv) => (
-                <button
+                <Button
                   key={conv.id}
                   onClick={() => setSelectedConversation(conv)}
                   className={`w-full p-4 flex items-start gap-3 hover:bg-[#1F1F1F] transition-colors border-b border-[#333333] ${selectedConversation.id === conv.id ? 'bg-[#1F1F1F]' : ''}`}
@@ -222,7 +224,7 @@ export default function HRMessages() {
                       )}
                     </div>
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -252,15 +254,15 @@ export default function HRMessages() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
                   <Phone className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
+                </Button>
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
                   <Video className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
-                <button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
+                </Button>
+                <Button className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors">
                   <Info className="w-5 h-5 text-[#9CA3AF]" />
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -303,12 +305,12 @@ export default function HRMessages() {
                     }}
                   />
                 </div>
-                <button
+                <Button
                   onClick={handleSend}
                   className="p-3 bg-[#EC4899] hover:bg-[#DB2777] rounded-lg transition-all duration-200 flex-shrink-0"
                 >
                   <Send className="w-5 h-5 text-white" />
-                </button>
+                </Button>
               </div>
             </div>
           </div>

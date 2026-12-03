@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { BookOpen, CheckCircle, Circle, Plus, X, ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 
@@ -144,13 +146,13 @@ export default function HROnboarding() {
             Track new hire onboarding progress and checklists
           </p>
         </div>
-        <button
+        <Button
           onClick={() => setShowModal(true)}
           className="flex items-center gap-2 px-4 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium"
         >
           <Plus className="w-4 h-4" />
           Add New Hire
-        </button>
+        </Button>
       </div>
 
       <div className="space-y-4">
@@ -191,7 +193,7 @@ export default function HROnboarding() {
                         }}
                       />
                     </div>
-                    <button
+                    <Button
                       onClick={() => toggleExpanded(hire.id)}
                       className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
                     >
@@ -200,7 +202,7 @@ export default function HROnboarding() {
                       ) : (
                         <ChevronDown className="w-5 h-5 text-[#9CA3AF]" />
                       )}
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -209,7 +211,7 @@ export default function HROnboarding() {
                 <div className="px-6 pb-6 border-t border-[#333333]">
                   <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {hire.checklist.map((item) => (
-                      <button
+                      <Button
                         key={item.id}
                         onClick={() => toggleItem(hire.id, item.id)}
                         className={`flex items-center gap-3 p-3 rounded-lg border transition-all duration-200 text-left ${
@@ -228,7 +230,7 @@ export default function HROnboarding() {
                         >
                           {item.label}
                         </span>
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -249,19 +251,19 @@ export default function HROnboarding() {
                 </div>
                 <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Add New Hire</h2>
               </div>
-              <button
+              <Button
                 onClick={() => setShowModal(false)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Full Name
                 </label>
-                <input
+                <Input
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
@@ -273,7 +275,7 @@ export default function HROnboarding() {
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Position
                 </label>
-                <input
+                <Input
                   type="text"
                   value={form.position}
                   onChange={(e) => setForm((f) => ({ ...f, position: e.target.value }))}
@@ -285,7 +287,7 @@ export default function HROnboarding() {
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Start Date
                 </label>
-                <input
+                <Input
                   type="text"
                   value={form.startDate}
                   onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))}
@@ -295,19 +297,19 @@ export default function HROnboarding() {
               </div>
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => setShowModal(false)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handleAdd}
                 disabled={!form.name.trim() || !form.position.trim() || !form.startDate.trim()}
                 className="flex-1 px-4 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Add New Hire
-              </button>
+              </Button>
             </div>
           </div>
         </div>

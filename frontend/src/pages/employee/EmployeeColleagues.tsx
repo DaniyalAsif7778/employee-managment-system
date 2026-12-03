@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Mail, Phone, MapPin, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -106,7 +108,7 @@ export default function EmployeeColleagues() {
         <div className="flex items-center gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-            <input
+            <Input
               type="text"
               placeholder="Search colleagues..."
               value={searchTerm}
@@ -174,15 +176,15 @@ export default function EmployeeColleagues() {
 
             {/* Actions */}
             <div className="mt-4 pt-4 border-t border-[#333333] flex gap-2">
-              <button
+              <Button
                 onClick={() => navigate('/employee/messages')}
                 className="flex-1 px-4 py-2 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium"
               >
                 Message
-              </button>
-              <button className="px-4 py-2 border border-[#333333] rounded-lg hover:bg-[#1F1F1F] transition-colors">
+              </Button>
+              <Button className="px-4 py-2 border border-[#333333] rounded-lg hover:bg-[#1F1F1F] transition-colors">
                 <Mail className="w-4 h-4 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
           </div>
         ))}

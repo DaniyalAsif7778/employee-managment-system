@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Plus, X, Users, Briefcase, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 
@@ -157,17 +159,17 @@ export default function HRRecruitment() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Recruitment</h1>
           <p className="text-[15px] text-[#9CA3AF]">Track candidates through the hiring pipeline</p>
         </div>
-        <button
+        <Button
           onClick={() => setShowModal(true)}
           className="flex items-center gap-2 px-4 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium"
         >
           <Plus className="w-4 h-4" />
           Post New Job
-        </button>
+        </Button>
       </div>
 
       {/* Kanban */}
-      <div className="grid grid-cols-4 gap-4 mb-10">
+      <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stages.map((stage) => {
           const stageCandidates = candidates.filter((c) => c.stage === stage)
           return (
@@ -215,13 +217,13 @@ export default function HRRecruitment() {
                     <div className="flex items-center justify-between">
                       <span className="text-[12px] text-[#6B7280]">{candidate.date}</span>
                       {stage !== 'Offer' && (
-                        <button
+                        <Button
                           onClick={() => moveCandidate(candidate.id, 'forward')}
                           className="flex items-center gap-1 px-2 py-1 rounded bg-[#EC4899]/15 text-[#EC4899] hover:bg-[#EC4899]/30 transition-colors text-[12px] font-medium"
                         >
                           <ChevronRight className="w-3.5 h-3.5" />
                           Advance
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>
@@ -298,19 +300,19 @@ export default function HRRecruitment() {
           <div className="bg-[#121212] rounded-2xl border border-[#333333] w-full max-w-lg shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-[#333333]">
               <h2 className="text-[20px] font-semibold text-[#E0E0E0]">Post New Job</h2>
-              <button
+              <Button
                 onClick={() => setShowModal(false)}
                 className="p-2 hover:bg-[#1F1F1F] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#9CA3AF]" />
-              </button>
+              </Button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Position Title
                 </label>
-                <input
+                <Input
                   type="text"
                   value={jobForm.position}
                   onChange={(e) => setJobForm((f) => ({ ...f, position: e.target.value }))}
@@ -322,7 +324,7 @@ export default function HRRecruitment() {
                 <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                   Department
                 </label>
-                <input
+                <Input
                   type="text"
                   value={jobForm.department}
                   onChange={(e) => setJobForm((f) => ({ ...f, department: e.target.value }))}
@@ -358,19 +360,19 @@ export default function HRRecruitment() {
               </div>
             </div>
             <div className="flex gap-3 p-6 border-t border-[#333333]">
-              <button
+              <Button
                 onClick={() => setShowModal(false)}
                 className="flex-1 px-4 py-2.5 border border-[#333333] text-[#9CA3AF] rounded-lg hover:bg-[#1F1F1F] transition-colors text-[15px] font-medium"
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={handlePostJob}
                 disabled={!jobForm.position.trim() || !jobForm.department.trim()}
                 className="flex-1 px-4 py-2.5 bg-[#EC4899] text-white rounded-lg hover:bg-[#DB2777] transition-all duration-200 text-[15px] font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Post Job
-              </button>
+              </Button>
             </div>
           </div>
         </div>

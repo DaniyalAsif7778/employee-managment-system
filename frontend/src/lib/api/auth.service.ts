@@ -4,7 +4,6 @@ import type {
   EmailRequest,
   AcceptEmployeeInvitationRequest,
   EmployeeInvitationResponse,
-  InviteEmployeeRequest,
   LoginCredentials,
   LoginResponse,
   RegisterOrganizationRequest,
@@ -16,7 +15,7 @@ import type {
   VerifyEmailResponse,
 } from '../../types.js'
 
-const registerUser = async (data: RegisterOrganizationRequest) => {
+const registerOrganization = async (data: RegisterOrganizationRequest) => {
   const response = await apiClient.post<ApiResponse<RegisterOrganizationResult>>(
     '/register-org',
     data
@@ -57,7 +56,7 @@ const resetPassword = async (data: ResetPasswordRequest) => {
   return response.data
 }
 
-const sendVerificationEmail = async (data: InviteEmployeeRequest) => {
+const sendVerificationEmail = async (data: EmailRequest) => {
   const response = await apiClient.post<ApiResponse<{ response: string; email: string }>>(
     '/sendEmail',
     data
@@ -83,7 +82,7 @@ const acceptEmployeeInvitation = async (data: AcceptEmployeeInvitationRequest) =
 }
 
 export {
-  registerUser,
+  registerOrganization,
   loginUser,
   getCurrentUser,
   logoutUser,

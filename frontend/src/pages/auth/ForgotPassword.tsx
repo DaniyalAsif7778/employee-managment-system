@@ -1,7 +1,8 @@
+import Button from '../../components/ui/Button.js'
 import { Link, useNavigate } from 'react-router'
 import { useForm } from 'react-hook-form'
 import { ArrowLeft, Mail } from 'lucide-react'
-import Input from '../../componenets/ui/Input.js'
+import Input from '../../components/ui/Input.js'
 import { useRequestPasswordResetOtp } from '../../hooks/useAuth.js'
 type ForgotPasswordForm = { email: string }
 
@@ -63,12 +64,12 @@ export default function ForgotPassword() {
             error={errors.email?.message || error?.response?.data?.message}
           />
          
-          <button
+          <Button
             type="submit"
             className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-primary-fg transition hover:bg-primary-hover"
           >
             {isPending ? 'Sending...' : 'Send verification email'}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

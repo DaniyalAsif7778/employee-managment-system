@@ -1,5 +1,6 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { PriorityBadge } from '../../componenets/ui/PriorityBadge.js'
+import Button from '../../components/ui/Button.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
+import { PriorityBadge } from '../../components/ui/PriorityBadge.js'
 import { Filter } from 'lucide-react'
 import { useState } from 'react'
 
@@ -104,7 +105,7 @@ export default function EmployeeTasks() {
           <Filter className="w-4 h-4 text-[#9CA3AF]" />
           <div className="flex gap-2">
             {statusFilters.map((status) => (
-              <button
+              <Button
                 key={status}
                 onClick={() => setSelectedStatus(status)}
                 className={`px-4 py-2 rounded-lg text-[15px] font-medium transition-all duration-200 ${
@@ -114,7 +115,7 @@ export default function EmployeeTasks() {
                 }`}
               >
                 {status}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

@@ -1,7 +1,10 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
 import { Plus, Filter, MoreVertical, Search, Edit, Eye, UserX, Trash2 } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
-import EmployeeProfileSidebar from '../../componenets/ui/EmployeeProfileSidebar.js'
+import EmployeeProfileSidebar from '../../components/ui/EmployeeProfileSidebar.js'
+import { useNavigate } from 'react-router'
 
 const employees = [
   {
@@ -159,6 +162,7 @@ const employees = [
 const departments = ['All Departments', 'HR', 'Finance', 'IT', 'Marketing', 'Sales', 'Operations']
 
 export default function AdminEmployees() {
+  const navigate = useNavigate()
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDepartment, setSelectedDepartment] = useState('All Departments')
   const [selectedEmployee, setSelectedEmployee] = useState<any>(null)
@@ -224,18 +228,22 @@ export default function AdminEmployees() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Employees</h1>
           <p className="text-[15px] text-[#9CA3AF]">Manage your workforce and team members</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+        <Button
+          type="button"
+          onClick={() => navigate('../invite-employee', { relative: 'path' })}
+          className="flex min-h-11 items-center gap-2 rounded-lg bg-[#009F8E] px-4 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-[#12C4D3]"
+        >
           <Plus className="w-4 h-4" />
           Add Employee
-        </button>
+        </Button>
       </div>
 
       {/* Filters */}
       <div className="bg-[#121212] rounded-xl border border-[#333333] p-4 mb-6">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-            <input
+            <Input
               type="text"
               placeholder="Search employees..."
               value={searchTerm}
@@ -243,12 +251,12 @@ export default function AdminEmployees() {
               className="w-full h-10 pl-9 pr-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
             />
           </div>
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280] pointer-events-none" />
             <select
               value={selectedDepartment}
               onChange={(e) => setSelectedDepartment(e.target.value)}
-              className="h-10 pl-9 pr-8 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all appearance-none cursor-pointer text-[15px]"
+              className="h-10 w-full appearance-none rounded-lg border border-[#333333] bg-[#1F1F1F] pl-9 pr-8 text-[15px] text-[#E0E0E0] transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#009F8E] sm:w-auto"
             >
               {departments.map((dept) => (
                 <option key={dept} value={dept}>
@@ -332,7 +340,7 @@ export default function AdminEmployees() {
                       className="relative inline-block"
                       ref={openDropdown === employee.id ? dropdownRef : null}
                     >
-                      <button
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           setOpenDropdown(openDropdown === employee.id ? null : employee.id)
@@ -340,12 +348,12 @@ export default function AdminEmployees() {
                         className="p-2 hover:bg-[#121212] rounded-lg transition-colors"
                       >
                         <MoreVertical className="w-4 h-4 text-[#9CA3AF]" />
-                      </button>
+                      </Button>
 
                       {openDropdown === employee.id && (
                         <div className="absolute right-0 top-10 w-48 bg-[#121212] border border-[#333333] rounded-xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                           <div className="py-2">
-                            <button
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 handleEmployeeClick(employee)
@@ -355,8 +363,8 @@ export default function AdminEmployees() {
                             >
                               <Eye className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">View Profile</span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Edit employee:', employee.id)
@@ -366,8 +374,8 @@ export default function AdminEmployees() {
                             >
                               <Edit className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">Edit Employee</span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Deactivate employee:', employee.id)
@@ -377,10 +385,10 @@ export default function AdminEmployees() {
                             >
                               <UserX className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">Deactivate</span>
-                            </button>
+                            </Button>
                           </div>
                           <div className="border-t border-[#333333] py-2">
-                            <button
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Delete employee:', employee.id)
@@ -390,7 +398,7 @@ export default function AdminEmployees() {
                             >
                               <Trash2 className="w-4 h-4" />
                               <span className="text-[14px] font-medium">Delete Employee</span>
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       )}
@@ -404,22 +412,10 @@ export default function AdminEmployees() {
       </div>
 
       {/* Summary */}
-      <div className="mt-4 flex items-center justify-between text-[14px] text-[#9CA3AF]">
+      <div className="mt-4 flex flex-col gap-3 text-[14px] text-[#9CA3AF] sm:flex-row sm:items-center sm:justify-between">
         <span>
           Showing {filteredEmployees.length} of {employees.length} employees
         </span>
-        <div className="flex items-center gap-2">
-          <button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
-            Previous
-          </button>
-          <button className="px-3 py-1.5 rounded-lg bg-[#009F8E] text-white">1</button>
-          <button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
-            2
-          </button>
-          <button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
-            Next
-          </button>
-        </div>
       </div>
 
       {/* Employee Profile Sidebar */}

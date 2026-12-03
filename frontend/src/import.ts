@@ -1,5 +1,5 @@
 // Re-export all components
-export * from './componenets/components.js'
+export * from './components/components.js'
 
 // Re-export all hooks
 export * from './hooks/hooks.js'

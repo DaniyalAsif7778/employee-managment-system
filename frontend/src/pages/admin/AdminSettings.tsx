@@ -1,3 +1,5 @@
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
 import { Building2, Shield, Users, Bell, Save } from 'lucide-react'
 import { useState } from 'react'
 
@@ -28,7 +30,7 @@ export default function AdminSettings() {
             {tabs.map((tab) => {
               const Icon = tab.icon
               return (
-                <button
+                <Button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-left ${
@@ -39,7 +41,7 @@ export default function AdminSettings() {
                 >
                   <Icon className="w-[18px] h-[18px]" />
                   <span className="text-[15px] font-medium">{tab.label}</span>
-                </button>
+                </Button>
               )
             })}
           </div>
@@ -57,7 +59,7 @@ export default function AdminSettings() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Company Name
                     </label>
-                    <input
+                    <Input
                       type="text"
                       defaultValue="Employee Management System"
                       className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
@@ -67,7 +69,7 @@ export default function AdminSettings() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Company Email
                     </label>
-                    <input
+                    <Input
                       type="email"
                       defaultValue="admin@company.com"
                       className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
@@ -124,7 +126,7 @@ export default function AdminSettings() {
                       </p>
                     </div>
                     <label className="relative inline-block w-12 h-6">
-                      <input type="checkbox" className="sr-only peer" />
+                      <Input type="checkbox" className="sr-only peer" />
                       <div className="w-full h-full bg-[#333333] rounded-full peer-checked:bg-[#009F8E] transition-colors cursor-pointer"></div>
                       <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
                     </label>
@@ -139,7 +141,7 @@ export default function AdminSettings() {
                       </p>
                     </div>
                     <label className="relative inline-block w-12 h-6">
-                      <input type="checkbox" defaultChecked className="sr-only peer" />
+                      <Input type="checkbox" defaultChecked className="sr-only peer" />
                       <div className="w-full h-full bg-[#333333] rounded-full peer-checked:bg-[#009F8E] transition-colors cursor-pointer"></div>
                       <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
                     </label>
@@ -154,7 +156,7 @@ export default function AdminSettings() {
                       </p>
                     </div>
                     <label className="relative inline-block w-12 h-6">
-                      <input type="checkbox" defaultChecked className="sr-only peer" />
+                      <Input type="checkbox" defaultChecked className="sr-only peer" />
                       <div className="w-full h-full bg-[#333333] rounded-full peer-checked:bg-[#009F8E] transition-colors cursor-pointer"></div>
                       <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
                     </label>
@@ -163,7 +165,7 @@ export default function AdminSettings() {
                     <label className="block text-[14px] font-medium text-[#9CA3AF] mb-2">
                       Session Timeout (minutes)
                     </label>
-                    <input
+                    <Input
                       type="number"
                       defaultValue="30"
                       className="w-full h-10 px-4 rounded-lg border border-[#333333] bg-[#1F1F1F] text-[#E0E0E0] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#009F8E] focus:border-transparent transition-all text-[15px]"
@@ -195,9 +197,9 @@ export default function AdminSettings() {
                             {role === 'HR' && 'Manage employees and leave requests'}
                           </p>
                         </div>
-                        <button className="px-4 py-2 text-[15px] font-medium text-[#009F8E] hover:text-[#12C4D3] transition-colors">
+                        <Button className="px-4 py-2 text-[15px] font-medium text-[#009F8E] hover:text-[#12C4D3] transition-colors">
                           Edit
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -229,7 +231,7 @@ export default function AdminSettings() {
                         <p className="text-[14px] text-[#9CA3AF]">{item.desc}</p>
                       </div>
                       <label className="relative inline-block w-12 h-6">
-                        <input type="checkbox" defaultChecked className="sr-only peer" />
+                        <Input type="checkbox" defaultChecked className="sr-only peer" />
                         <div className="w-full h-full bg-[#333333] rounded-full peer-checked:bg-[#009F8E] transition-colors cursor-pointer"></div>
                         <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-6"></div>
                       </label>
@@ -241,10 +243,10 @@ export default function AdminSettings() {
 
             {/* Save Button */}
             <div className="px-8 pb-8">
-              <button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+              <Button className="flex items-center gap-2 px-6 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
                 <Save className="w-4 h-4" />
                 Save Changes
-              </button>
+              </Button>
             </div>
           </div>
         </div>

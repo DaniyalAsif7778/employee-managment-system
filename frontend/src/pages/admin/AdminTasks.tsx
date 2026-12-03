@@ -1,5 +1,7 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { PriorityBadge } from '../../componenets/ui/PriorityBadge.js'
+import Button from '../../components/ui/Button.js'
+import Input from '../../components/ui/Input.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
+import { PriorityBadge } from '../../components/ui/PriorityBadge.js'
 import {
   Plus,
   Filter,
@@ -13,7 +15,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useState, useRef, useEffect } from 'react'
-import EmployeeProfileSidebar from '../../componenets/ui/EmployeeProfileSidebar.js'
+import EmployeeProfileSidebar from '../../components/ui/EmployeeProfileSidebar.js'
 
 const tasks = [
   {
@@ -231,10 +233,10 @@ export default function AdminTasks() {
           <h1 className="text-[24px] font-semibold text-[#E0E0E0] mb-2">Task Management</h1>
           <p className="text-[15px] text-[#9CA3AF]">Track and manage all tasks across teams</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
+        <Button className="flex items-center gap-2 px-4 py-2.5 bg-[#009F8E] text-white rounded-lg hover:bg-[#12C4D3] transition-all duration-200 text-[15px] font-medium">
           <Plus className="w-4 h-4" />
           Create Task
-        </button>
+        </Button>
       </div>
 
       {/* Stats Cards */}
@@ -280,7 +282,7 @@ export default function AdminTasks() {
         <div className="flex items-center gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-            <input
+            <Input
               type="text"
               placeholder="Search tasks..."
               value={searchTerm}
@@ -401,7 +403,7 @@ export default function AdminTasks() {
                       className="relative inline-block"
                       ref={openDropdown === task.id ? dropdownRef : null}
                     >
-                      <button
+                      <Button
                         onClick={(e) => {
                           e.stopPropagation()
                           setOpenDropdown(openDropdown === task.id ? null : task.id)
@@ -409,12 +411,12 @@ export default function AdminTasks() {
                         className="p-2 hover:bg-[#121212] rounded-lg transition-colors"
                       >
                         <MoreVertical className="w-4 h-4 text-[#9CA3AF]" />
-                      </button>
+                      </Button>
 
                       {openDropdown === task.id && (
                         <div className="absolute right-0 top-10 w-48 bg-[#121212] border border-[#333333] rounded-xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                           <div className="py-2">
-                            <button
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('View task:', task.id)
@@ -424,8 +426,8 @@ export default function AdminTasks() {
                             >
                               <Eye className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">View Details</span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Edit task:', task.id)
@@ -435,8 +437,8 @@ export default function AdminTasks() {
                             >
                               <Edit className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">Edit Task</span>
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Mark complete:', task.id)
@@ -446,10 +448,10 @@ export default function AdminTasks() {
                             >
                               <CheckCircle className="w-4 h-4 text-[#9CA3AF]" />
                               <span className="text-[14px]">Mark Complete</span>
-                            </button>
+                            </Button>
                           </div>
                           <div className="border-t border-[#333333] py-2">
-                            <button
+                            <Button
                               onClick={(e) => {
                                 e.stopPropagation()
                                 console.log('Delete task:', task.id)
@@ -459,7 +461,7 @@ export default function AdminTasks() {
                             >
                               <Trash2 className="w-4 h-4" />
                               <span className="text-[14px] font-medium">Delete Task</span>
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       )}
@@ -478,13 +480,13 @@ export default function AdminTasks() {
           Showing {filteredTasks.length} of {tasks.length} tasks
         </span>
         <div className="flex items-center gap-2">
-          <button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
+          <Button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
             Previous
-          </button>
-          <button className="px-3 py-1.5 rounded-lg bg-[#009F8E] text-white">1</button>
-          <button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
+          </Button>
+          <Button className="px-3 py-1.5 rounded-lg bg-[#009F8E] text-white">1</Button>
+          <Button className="px-3 py-1.5 rounded-lg border border-[#333333] hover:bg-[#1F1F1F] transition-colors text-[#E0E0E0]">
             Next
-          </button>
+          </Button>
         </div>
       </div>
 

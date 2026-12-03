@@ -1,20 +1,9 @@
-import { StatusBadge } from '../../componenets/ui/StatusBadge.js'
-import { CheckCircle, Users, XCircle } from 'lucide-react'
+import Button from '../../components/ui/Button.js'
+import { StatusBadge } from '../../components/ui/StatusBadge.js'
+import StatCard from '../../components/ui/StatCard.js'
+import { CheckCircle, ClipboardList, Clock3, Users, XCircle } from 'lucide-react'
 import { Link } from 'react-router'
 import { useState } from 'react'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
 
 const pendingLeaves = [
   {
@@ -126,16 +115,37 @@ const statusColors: Record<string, string> = {
   away: '#FFC107',
   offline: '#6B7280',
 }
-const taskStatusData = ['pending', 'in-progress', 'done']
-  .map((status) => ({
-    status: status.replace('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    count: recentTasks.filter((task) => task.status === status).length,
-  }))
-  .filter((entry) => entry.count > 0)
-const memberTaskData = teamMembers.map((member) => ({
-  member: member.name.split(' ')[0],
-  tasks: member.tasksCompleted,
-}))
+
+const summaryStats = [
+  {
+    title: 'Team members',
+    value: teamMembers.length,
+    icon: Users,
+    iconColor: '#8B5CF6',
+    iconBg: '#8B5CF61A',
+  },
+  {
+    title: 'Pending leave',
+    value: pendingLeaves.length,
+    icon: Clock3,
+    iconColor: '#FFC107',
+    iconBg: '#FFC1071A',
+  },
+  {
+    title: 'Recent tasks',
+    value: recentTasks.length,
+    icon: ClipboardList,
+    iconColor: '#12C4D3',
+    iconBg: '#12C4D31A',
+  },
+  {
+    title: 'In progress',
+    value: recentTasks.filter((task) => task.status === 'in-progress').length,
+    icon: CheckCircle,
+    iconColor: '#00BF6B',
+    iconBg: '#00BF6B1A',
+  },
+]
 
 export default function ManagerDashboard() {
   const [leaves, setLeaves] = useState(pendingLeaves)
@@ -153,90 +163,12 @@ export default function ManagerDashboard() {
       </div>
 
       <section
-        className="mb-8 grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2"
-        aria-label="Team activity charts"
+        className="mb-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Team statistics"
       >
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Team tasks by status</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">
-              Distribution from the recent team task list
-            </p>
-          </div>
-          <div className="h-64 min-w-0">
-            {taskStatusData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={taskStatusData}
-                    dataKey="count"
-                    nameKey="status"
-                    innerRadius={58}
-                    outerRadius={92}
-                    paddingAngle={3}
-                  >
-                    {taskStatusData.map((entry, index) => (
-                      <Cell
-                        key={entry.status}
-                        fill={['#FFC107', '#8B5CF6', '#00BF6B'][index % 3] ?? '#8B5CF6'}
-                      />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ color: '#9CA3AF', fontSize: 12 }} />
-                </PieChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No team tasks to chart.
-              </p>
-            )}
-          </div>
-        </article>
-        <article className="min-w-0 rounded-xl border border-[#333333] bg-[#121212] p-5 sm:p-6">
-          <div className="mb-5">
-            <h2 className="text-[18px] font-semibold text-[#E0E0E0]">Completed tasks by member</h2>
-            <p className="mt-1 text-sm text-[#9CA3AF]">
-              Completed task totals from team member sample records
-            </p>
-          </div>
-          <div className="h-64 min-w-0">
-            {memberTaskData.length ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={memberTaskData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <CartesianGrid stroke="#333333" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="member" stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} stroke="#9CA3AF" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1F1F1F',
-                      border: '1px solid #333333',
-                      borderRadius: 8,
-                      color: '#E0E0E0',
-                    }}
-                  />
-                  <Bar
-                    dataKey="tasks"
-                    name="Completed tasks"
-                    fill="#8B5CF6"
-                    radius={[4, 4, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <p className="flex h-full items-center justify-center text-sm text-[#9CA3AF]">
-                No team members to chart.
-              </p>
-            )}
-          </div>
-        </article>
+        {summaryStats.map((stat) => (
+          <StatCard key={stat.title} {...stat} trendDisplay={false} className="min-h-32" />
+        ))}
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
@@ -374,20 +306,20 @@ export default function ManagerDashboard() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button
                     onClick={() => handleApprove(leave.id)}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-[#00BF6B1A] text-[#00BF6B] rounded-lg hover:bg-[#00BF6B] hover:text-white transition-all duration-200 text-[14px] font-medium"
                   >
                     <CheckCircle className="w-4 h-4" />
                     Approve
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => handleReject(leave.id)}
                     className="flex items-center gap-1.5 px-3 py-1.5 bg-[#EF44441A] text-[#EF4444] rounded-lg hover:bg-[#EF4444] hover:text-white transition-all duration-200 text-[14px] font-medium"
                   >
                     <XCircle className="w-4 h-4" />
                     Reject
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}
