@@ -72,7 +72,7 @@ const Input = ({
           </span>
         )}
       </div>
-      {error && <p className="text-xs text-error mt-1">{error}</p>}
+      {error && <p className="text-xs text-error mt-1 line-clamp-2 ">{error}</p>}
     </>
   )
 }

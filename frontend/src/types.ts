@@ -68,7 +68,7 @@ export interface EmailRequest {
   email: string
 }
 
-export interface PasswordResetOtpRequest extends EmailRequest {
+export interface PasswordResetOtpRequest   {
   otp: string
 }
 

@@ -6,7 +6,7 @@ import { useRequestPasswordResetOtp } from '../../hooks/useAuth.js'
 type ForgotPasswordForm = { email: string }
 
 export default function ForgotPassword() {
-  const { mutate, isPending, isError } = useRequestPasswordResetOtp()
+  const { mutate, isPending, isError,error } = useRequestPasswordResetOtp()
   const navigate = useNavigate()
   const {
     register,
@@ -18,6 +18,8 @@ export default function ForgotPassword() {
   const onSubmit = ({ email }: ForgotPasswordForm) => {
     const normalizedEmail = email.trim().toLowerCase()
     mutate({ email: normalizedEmail })
+    console.log();
+    
   }
 
   return (
@@ -58,13 +60,14 @@ export default function ForgotPassword() {
                 shouldValidate: true,
               })
             }
-            error={errors.email?.message}
+            error={errors.email?.message || error?.response?.data?.message}
           />
+         
           <button
             type="submit"
             className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-primary-fg transition hover:bg-primary-hover"
           >
-            Continue
+            {isPending ? 'Sending...' : 'Send verification email'}
           </button>
         </form>
       </section>

@@ -7,7 +7,7 @@ import { Organization } from '../../models/organization/organization.model.js';
 import { Otp } from '../../models/auth/otp.model.js';
 import { Admin } from '../../models/roles/admin.model.js';
 import { ApiError } from '../../utils/ApiError.js';
- import { normalizeRole, safeUser } from '../../utils/auth.utils.js';
+import { normalizeRole, safeUser } from '../../utils/auth.utils.js';
 import { generateSecureOTP } from '../../utils/generateOtp.js';
 import mongoose from 'mongoose';
 import { sendDynamicEmail } from '../../services/emailService.js';
@@ -27,20 +27,32 @@ const login = asyncHandler(async (req, res) => {
     typeof req.body?.email === 'string'
       ? req.body.email.trim().toLowerCase()
       : '';
-   const password =
+  const password =
     typeof req.body?.password === 'string' ? req.body.password : '';
-   const requestedRole = normalizeRole(req.body?.role);
+  const requestedRole = normalizeRole(req.body?.role);
   const rememberMe = req.body?.rememberMe === true;
 
   if (!email || !password || !requestedRole) {
-    return res.status(400).json(new ApiError(400, '',['Email, password, and role are required']));
+    return res
+      .status(400)
+      .json(
+        new ApiError(400, 'Email, password, and role are required', [
+          'Email, password, and role are required',
+        ])
+      );
   }
 
   const user = await User.findOne({ email })
     .select('+password')
     .populate('organization');
-   if (!user || !(await user.isPasswordCorrect(password))) {
-    return res.status(401).json(new ApiError(401, '', ['Invalid email or password']));
+  if (!user || !(await user.isPasswordCorrect(password))) {
+    return res
+      .status(401)
+      .json(
+        new ApiError(401, 'Invalid email or password', [
+          'Invalid email or password',
+        ])
+      );
   }
 
   const { accessToken, refreshToken } = await generateTokens(
@@ -55,8 +67,6 @@ const login = asyncHandler(async (req, res) => {
     .status(200)
     .json(new ApiResponse(200, { user: [safeUser(user)] }, 'Login successful'));
 });
-
-
 
 const getCurrentUser = asyncHandler(async (req, res) => {
   return res
@@ -79,7 +89,7 @@ const logout = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, null, 'Logout successful'));
 });
 
-const registerOrgnaization = asyncHandler(async (req, res) => {
+const registerOrganization = asyncHandler(async (req, res) => {
   const { fullName, email, password, orgName, address, industry, companySize } =
     req.body;
 
@@ -93,7 +103,7 @@ const registerOrgnaization = asyncHandler(async (req, res) => {
       $or: [{ email }],
     }),
   ]);
-    if (adminUser) {
+  if (adminUser) {
     return res
       .status(401)
       .json(
@@ -131,13 +141,13 @@ const registerOrgnaization = asyncHandler(async (req, res) => {
       address,
       org_avatar: '',
       org_CoverImage: '',
-     }),
+    }),
     Admin.create({
       _id: adminId,
       fullName,
       organization: orgId,
       role: 'admin',
-       email,
+      email,
 
       avatar: '',
     }),
@@ -154,7 +164,6 @@ const registerOrgnaization = asyncHandler(async (req, res) => {
     }),
   ]);
 
- 
   if (!organization || !admin || !user) {
     throw new ApiError(500, 'Something went wrong during entity creation.');
   }
@@ -172,12 +181,12 @@ const registerOrgnaization = asyncHandler(async (req, res) => {
 
 const verifyEmail = asyncHandler(async (req, res) => {
   const { email } = req.body;
- 
+
   if (!email) {
-     return res.status(401).json(new ApiError(401, 'Email is required'));
+    return res.status(401).json(new ApiError(401, 'Email is required'));
   }
   const user = await User.findOne({ email });
- 
+
   if (!user) {
     return res.status(404).json(new ApiError(404, 'Email is not registered'));
   }
@@ -185,22 +194,26 @@ const verifyEmail = asyncHandler(async (req, res) => {
   console.log(hashedOTP);
 
   if (!hashedOTP) {
-    return res.status(404).json(new ApiError(404, 'Something went wrong. Please try again later.'));
+    return res
+      .status(404)
+      .json(new ApiError(404, 'Something went wrong. Please try again later.'));
   }
- 
+
   const verificationOtp = await Otp.create({
     user: user._id,
     otp: hashedOTP,
     type: 'EMAIL_VERIFICATION',
   });
- 
+
   if (!verificationOtp) {
-    return res.status(500).json(new ApiError(500, 'Something went wrong. Please try again later.'));
+    return res
+      .status(500)
+      .json(new ApiError(500, 'Something went wrong. Please try again later.'));
   }
   const baseUrl = process.env.CLIENT_URL || 'http://localhost:3000';
   const fullVerificationUrl = `${baseUrl}/verifyOtp?token=${verificationOtp.otp}`;
- 
-   const sendEmail = await sendDynamicEmail(
+
+  const sendEmail = await sendDynamicEmail(
     user.email,
     `Welcome to our platform, ${user.fullName}!`,
     'verifyEmail',
@@ -213,7 +226,14 @@ const verifyEmail = asyncHandler(async (req, res) => {
     }
   );
   if (!sendEmail) {
-    return res.status(500).json(new ApiError(500, 'Something went wrong while sending the email. Please try again later.'));
+    return res
+      .status(500)
+      .json(
+        new ApiError(
+          500,
+          'Something went wrong while sending the email. Please try again later.'
+        )
+      );
   }
 
   return res.status(200).json(
@@ -229,23 +249,23 @@ const verifyEmail = asyncHandler(async (req, res) => {
 });
 
 const verifyOTP = asyncHandler(async (req, res) => {
-   const token = req.query.token;
+  const token = req.query.token;
 
   const session = await mongoose.startSession();
   session.startTransaction();
 
-   const [verifyUser] = await Otp.aggregate([
+  const [verifyUser] = await Otp.aggregate([
     {
       $match: {
         otp: token,
-        type: 'EMAIL_VERIFICATION',  
+        type: 'EMAIL_VERIFICATION',
       },
     },
     {
       $lookup: {
         from: 'users',
         foreignField: '_id',
-        localField: 'user',  
+        localField: 'user',
         as: 'user',
       },
     },
@@ -280,7 +300,7 @@ const verifyOTP = asyncHandler(async (req, res) => {
                 case: { $eq: [{ $type: '$user' }, 'missing'] },
                 then: {
                   success: false,
-                  unAthorized: true, 
+                  unAthorized: true,
                   message: 'Unauthorized Request. User session mismatch.',
                 },
               },
@@ -301,8 +321,7 @@ const verifyOTP = asyncHandler(async (req, res) => {
     },
   ]).session(session);
 
- 
-   if (!verifyUser) {
+  if (!verifyUser) {
     await session.abortTransaction();
     session.endSession();
     return res
@@ -318,9 +337,9 @@ const verifyOTP = asyncHandler(async (req, res) => {
   if (!verifyUser.success) {
     await session.abortTransaction();
     session.endSession();
-    return res.status(400).json({
-       ...verifyUser ,
-    });
+    return res
+      .status(400)
+      .json(new ApiError(400, verifyUser.message, [{ ...verifyUser }]));
   }
 
   // Case C: Success path! Execute updates concurrently using clean primary keys
@@ -347,12 +366,13 @@ const verifyOTP = asyncHandler(async (req, res) => {
 
 const sendPasswordResetEmail = asyncHandler(async (req, res) => {
   const { email } = req.body;
-  
+  console.log(email);
+
   if (!email) {
     return res.status(401).json(new ApiError(401, 'Email is required'));
   }
   const user = await User.findOne({ email, status: 'verified' });
- 
+  console.log('user', user);
   if (!user) {
     return res.status(404).json(new ApiError(404, 'Invalid email taken'));
   }
@@ -363,10 +383,10 @@ const sendPasswordResetEmail = asyncHandler(async (req, res) => {
   if (!rawOTP) {
     return res.status(404).json(new ApiError(404, 'error in otp generation'));
   }
- 
+
   const verificationOtp = await Otp.create({
     user: user?._id,
-    otp: rawOTP, 
+    otp: rawOTP,
     type: 'PASSWORD_RESET',
   });
   console.log(verificationOtp);
@@ -393,7 +413,14 @@ const sendPasswordResetEmail = asyncHandler(async (req, res) => {
     }
   );
   if (!sendEmail) {
-    return res.status(500).json(new ApiError(500, 'Something went wrong while sending the email. Please try again later.'));
+    return res
+      .status(500)
+      .json(
+        new ApiError(
+          500,
+          'Something went wrong while sending the email. Please try again later.'
+        )
+      );
   }
 
   return res
@@ -435,6 +462,8 @@ const verifyPasswordResetOTP = asyncHandler(async (req, res) => {
                 case: { $eq: ['$isConsumed', true] },
                 then: {
                   success: false,
+                  consumed: true,
+
                   message: 'This token has already been used.',
                 },
               },
@@ -447,6 +476,8 @@ const verifyPasswordResetOTP = asyncHandler(async (req, res) => {
                 },
                 then: {
                   success: false,
+                  expired: true,
+
                   message: 'This token has already expired.',
                 },
               },
@@ -454,6 +485,8 @@ const verifyPasswordResetOTP = asyncHandler(async (req, res) => {
                 case: { $eq: [{ $type: '$user' }, 'missing'] },
                 then: {
                   success: false,
+                  unAthorized: true,
+
                   message: 'Unauthorized Request. ',
                 },
               },
@@ -474,7 +507,6 @@ const verifyPasswordResetOTP = asyncHandler(async (req, res) => {
     },
   ]).session(session);
 
- 
   // Case A: The query returned empty because the token string doesn't match any document
   if (!verifyUser) {
     await session.abortTransaction();
@@ -492,10 +524,11 @@ const verifyPasswordResetOTP = asyncHandler(async (req, res) => {
   if (!verifyUser.success) {
     await session.abortTransaction();
     session.endSession();
-    return res.status(400).json({
-      success: false,
-      message: verifyUser.message,
-    });
+    return res
+      .status(400)
+      .json(
+        new ApiError(400, verifyUser.message, [{ error: verifyUser.message }])
+      );
   }
 
   // Case C: Success path! Execute updates concurrently using clean primary keys
@@ -529,8 +562,7 @@ const ResetUserPassword = asyncHandler(async (req, res) => {
     return res.status(400).json(new ApiError(400, 'New password is required'));
   }
   const user = req.user; // Assuming the user is attached to the request in the verifyJwt middleware
-  console.log(user, 'user from req');
-  if (!user) {
+   if (!user) {
     return res.status(401).json(new ApiError(401, 'Unauthorized request'));
   }
   const updateUser = await User.findById(user._id);
@@ -551,8 +583,8 @@ export {
   login,
   getCurrentUser,
   logout,
-  registerOrgnaization,
-  verifyEmail,
+  registerOrganization,
+   verifyEmail,
   verifyOTP,
   sendPasswordResetEmail,
   verifyPasswordResetOTP,

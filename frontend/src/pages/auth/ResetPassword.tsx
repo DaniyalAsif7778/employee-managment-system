@@ -38,7 +38,7 @@ export default function ResetPassword() {
               validate: (value) =>
                 value.trim().length >= 8 || 'Password must contain at least 8 non-space characters',
             })}
-            error={errors.password?.message}
+            error={errors.password?.message || (isError ? error?.response.data.message : '')}
           />
           <Input
             label="Confirm new password"
@@ -55,7 +55,7 @@ export default function ResetPassword() {
             disabled={!!errors.password || !!errors.confirmPassword}
             type="submit"
           >
-            Save password
+            {isPending ? 'Resetting...' : 'Reset password'}
           </button>
         </form>
       </section>

@@ -2,10 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowLeft, MailCheck } from 'lucide-react'
 import { useVerifyPasswordResetOtp } from '../../hooks/useAuth.js'
+import { Input } from '../../import.js';
 const DEMO_OTP = '123456'
 
 export default function VerifyPasswordOtp() {
-  const { mutate, isPending, isError } = useVerifyPasswordResetOtp()
+  const { mutate, isPending, isError, error: mutationError } = useVerifyPasswordResetOtp()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const email = searchParams.get('email')?.trim().toLowerCase() ?? ''
@@ -24,7 +25,7 @@ export default function VerifyPasswordOtp() {
       return
     }
 
-    mutate({ email, otp })
+    mutate({ otp })
   }
 
   return (
@@ -59,7 +60,7 @@ export default function VerifyPasswordOtp() {
           >
             6-digit code
           </label>
-          <input
+          <Input 
             id="password-reset-otp"
             type="text"
             inputMode="numeric"
@@ -71,12 +72,13 @@ export default function VerifyPasswordOtp() {
               setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))
               setError('')
             }}
+            error={isError ? mutationError?.response.data.message  : error}
             placeholder="••••••"
             aria-invalid={Boolean(error)}
             aria-describedby="otp-help otp-error"
             className="h-14 w-full rounded-lg border border-border bg-bg text-center font-mono text-2xl tracking-[0.65em] text-text-primary outline-none transition focus:border-primary"
           />
-           
+
           {error ? (
             <p id="otp-error" role="alert" className="text-sm text-error">
               {error}
@@ -87,7 +89,7 @@ export default function VerifyPasswordOtp() {
             disabled={!email || otp.length !== 6}
             className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-primary-fg transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Verify code
+            {isPending ? 'Verifying...' : 'Verify code'} 
           </button>
         </form>
       </section>

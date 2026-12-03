@@ -64,7 +64,7 @@ export default function LoginAuth() {
   const [showPw, setShowPw] = useState(false)
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const { mutate, isPending, isError } = useLogin()
+  const { mutate, isPending, isError,error } = useLogin()
   const [errors, setErrors] = useState<Record<string, string>>({})
   const setAuthenticatedUser = useLoginSlice((state) => state.setAuthenticatedUser)
   const setRolePreview = useLoginSlice((state) => state.setRolePreview)
@@ -113,12 +113,12 @@ export default function LoginAuth() {
         navigate(getDashboardPath(responseRole, userId))
       },
       onError: (error) => {
-        console.log('Login error:', error.response?.data || error.message)
+        console.log('Login error:', error.response?.data.errors[0] || error.message)
         console.log(isError);
-        
         
       }  
     })
+    
  
   }
 
@@ -284,7 +284,7 @@ export default function LoginAuth() {
 
         {(errors.form || isError) && (
           <p role="alert" className="text-sm text-error">
-            {errors.form || isError}
+            {errors.form ||  error?.response?.data.errors[0] || error?.message || 'An error occurred during login.'}
           </p>
         )}
 

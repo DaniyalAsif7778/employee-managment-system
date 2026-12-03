@@ -88,7 +88,7 @@ export const useResetPassword = () => {
     onSuccess: (_, data) => {
       console.log('ok?!')
 
-      // navigate('/login')
+      navigate('/login')
     },
   })
 

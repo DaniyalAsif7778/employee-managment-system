@@ -4,7 +4,7 @@ import {
   login,
   getCurrentUser,
   logout,
-  registerOrgnaization,
+  registerOrganization,
   sendPasswordResetEmail,
   verifyEmail,
   verifyOTP,
@@ -19,8 +19,7 @@ router.route('/health').get((req, res) => {
   res.json('EMS is running');
 });
 
-router.route('/register-org').post(registerOrgnaization);
-
+router.route('/register-org').post(registerOrganization);
 router.route('/login').post(login);
 router.route('/auth/me').get(verifyJwt, getCurrentUser);
 router.route('/logout').post(logout);
